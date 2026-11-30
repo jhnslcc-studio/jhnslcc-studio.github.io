@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katana Pack — DEV_JHNSLCC &amp; Faentum</title>
+<meta name="description" content="Six-item neon katana pack — Java resource pack and Bedrock .mcaddon from one asset set. Bedrock add-ons end to end. Java resource packs and plugin configs. 18 Java + 11 Bedrock checks.">
+<style>
+  :root{--bg:#0f1113;--panel:#161a1d;--line:#252b30;--ink:#e8ecef;--mute:#8b959c;--moss:#7ba05b;--moss-dim:#5d7a45;--clay:#c46a4a}
+  *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;letter-spacing:.01em}
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+  a{color:var(--moss);text-decoration:none;border-bottom:1px solid var(--moss-dim)} a:hover{color:#9dc47a;border-bottom-color:#9dc47a}
+  header{border-bottom:1px solid var(--line);padding:56px 0 44px}
+  .mark{display:flex;align-items:center;gap:18px;flex-wrap:wrap} .mark svg{flex:0 0 auto}
+  h1{font-size:clamp(24px,5vw,34px);margin:0;letter-spacing:-.02em;font-weight:700;line-height:1.15}
+  .sub{color:var(--mute);font-size:14px;margin-top:6px}
+  .tagline{margin:26px 0 0;max-width:60ch;color:#c3ccd2;font-size:15px}
+  .badges{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:3px;color:var(--mute);background:var(--panel)}
+  .badge.hl{border-color:rgba(123,160,91,.35);color:var(--moss);background:rgba(123,160,91,.08)}
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute);font-weight:600;margin:0 0 26px} h2::before{content:"— ";color:var(--moss)}
+  .lead{color:#c3ccd2;margin:0 0 14px;max-width:64ch}
+  .project{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--moss);padding:26px 26px 22px;margin-bottom:18px}
+  .project-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+  .project h3{margin:0;font-size:19px;letter-spacing:-.01em} .year{color:var(--mute);font-size:12px;white-space:nowrap}
+  .project p{margin:12px 0 0;color:#c3ccd2;font-size:14.5px;max-width:62ch}
+  .role{font-size:12px;color:var(--clay);margin-top:8px;letter-spacing:.04em}
+  ul.plain{list-style:none;padding:0;margin:16px 0 0} ul.plain li{position:relative;padding-left:20px;margin-bottom:9px;font-size:14px;color:#c3ccd2}
+  ul.plain li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--moss);font-weight:700} .k{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+  .cell{border:1px solid var(--line);background:var(--panel);padding:14px 16px}
+  .cell dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+  .cell dd{margin:0;font-size:13.5px;color:#c3ccd2;line-height:1.5}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .stat{background:var(--panel);padding:18px 16px;text-align:center} .stat b{display:block;font-size:26px;color:var(--moss);letter-spacing:-.02em;line-height:1.1}
+  .stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
+  .cover{border:1px solid var(--line);background:var(--panel);padding:0;overflow:hidden;margin:26px 0 0}
+  .cover img{display:block;width:100%;height:auto;aspect-ratio:1280/660;object-fit:cover}
+  .cover figcaption{padding:12px 16px;font-size:12px;color:var(--mute);border-top:1px solid var(--line);line-height:1.5}
+  footer{padding:40px 0 64px;color:var(--mute);font-size:13px}
+  .note{border:1px solid var(--line);background:var(--panel);padding:16px 18px;font-size:12.5px;color:var(--mute);margin-top:26px;line-height:1.6}
+  .note strong{color:#a9b4bb;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mark">
+      <svg width="54" height="54" viewBox="0 0 54 54" role="img" aria-label="DEV_JHNSLCC mark">
+        <rect x="1" y="1" width="52" height="52" fill="none" stroke="#2f363c" stroke-width="1.5"/>
+        <path d="M8 8h6M8 8v6M46 8h-6M46 8v6M8 46h6M8 46v-6M46 46h-6M46 46v-6" fill="none" stroke="#3c454c" stroke-width="1.5"/>
+        <path d="M27 15 L38 21 L27 27 L16 21 Z" fill="none" stroke="#7ba05b" stroke-width="1.75"/>
+        <path d="M16 27 L27 33 L38 27" fill="none" stroke="#5d7a45" stroke-width="1.75"/>
+        <path d="M16 33 L27 39 L38 33" fill="none" stroke="#41573a" stroke-width="1.75"/>
+        <rect x="25" y="24" width="4" height="12" fill="#7ba05b" opacity="0.18"/>
+      </svg>
+      <div><h1>DEV_JHNSLCC</h1><div class="sub">Minecraft Bedrock Developer · Cross-edition pipeline</div></div>
+    </div>
+    <p class="tagline">Bedrock add-ons end to end. Java resource packs and plugin configs. Same models, both editions from one asset set.</p>
+    <div class="badges"><span class="badge hl">2026 — Cross-edition — Featured</span><span class="badge">Java 26.3 · 26.4-pre-2</span><span class="badge">Bedrock .mcaddon</span><span class="badge">Nexo config</span></div>
+    <figure class="cover">
+      <img src="../img/katana-pack.jpg" alt="Katana Pack — six neon katana 3D models: Solaris Edge, Surge Blade, Venom Sting, Arc Fang, Cyber Trace, Blaze Cutter" width="1280" height="660" loading="eager">
+      <figcaption>Six blades: Solaris Edge · Surge Blade · Venom Sting · Arc Fang · Cyber Trace · Blaze Cutter. Models 6–38 elements, textures 128²–256², diagonal katana silhouette. Render from the shipped files, not a mockup.</figcaption>
+    </figure>
+  </div>
+</header>
+<section>
+  <div class="wrap">
+    <h2>Work</h2>
+    <div class="project">
+      <div class="project-top"><h3>Katana Pack</h3><span class="year">2026</span></div>
+      <div class="role">Six-item neon katana set · Java resource pack + Bedrock .mcaddon + Nexo drop-in</div>
+      <p>A six-item pack built from one asset set and delivered as a Java resource pack and a Bedrock add-on. Same art, two editions, one pipeline. Six blades ship on <span class="k">diamond_sword</span> via <span class="k">custom_model_data</span> 7001–7006, with 18 Java and 11 Bedrock automated checks on every build.</p>
+      <ul class="plain">
+        <li><span class="k">What ships:</span> Java resource pack (format [97,0]–[104,0] for 26.3 / 26.4-pre-2); Bedrock .mcaddon with behaviour + resource pack, six custom items and attachables; Nexo 1.30.2 drop-in (resource pack + items/katanas.yml).</li>
+        <li><span class="k">Pipeline:</span> Blockbench .bbmodel → face-UV normalisation → Java item-model JSON → range_dispatch on custom_model_data → Bedrock geometry + attachable + behaviour items → validation → previews → real-engine verification.</li>
+        <li><span class="k">Version reality:</span> Built and run on 26.3 (format 97.1) and 26.4-pre-2 (104.0). On 26.x both min_format and max_format are mandatory — a min_format below [82,0], or a min without a max, is rejected outright. 1.21.x is a separate metadata build from the same assets, not already done.</li>
+        <li><span class="k">Checks that run every build:</span> 18 Java (UV ranges, element coordinates -16..32, rotation legality, texture paths, dispatch thresholds, zip layout) and 11 Bedrock (manifest UUIDs, geometry, attachable linkage, pack integrity).</li>
+        <li><span class="k">Honest proof:</span> Six blades load in game on Java 26.3 / 26.4-pre-2. Two are confirmed held in hand in a real client with screenshots; the rest are verified from hotbar icons and the shipped model data. Bedrock .mcaddon is built and validated — not yet opened in a Bedrock client. Nexo pack is built and validated — never booted on a live server.</li>
+        <li><span class="k">Buyer gets:</span> installable packs for both editions, a PowerShell installer, a five-minute test kit (give commands 7001–7006, metadata checks, server-boot log), plus install docs and troubleshooting.</li>
+      </ul>
+      <p style="margin-top:18px;font-size:13px;color:var(--mute)">Models and textures by Faentum. Conversion, pack build, plugin configs and testing by DEV_JHNSLCC.</p>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Stack</h2>
+    <div class="grid">
+      <dl class="cell"><dt>Java pack</dt><dd>Resource pack · custom_model_data 7001–7006 · range_dispatch on diamond_sword</dd></dl>
+      <dl class="cell"><dt>Formats</dt><dd>[97,0] — [104,0] · 26.3 (97.1) · 26.4-pre-2 (104.0)</dd></dl>
+      <dl class="cell"><dt>Bedrock add-on</dt><dd>.mcaddon · behaviour + resource pack · 6 custom items · attachables</dd></dl>
+      <dl class="cell"><dt>Geometry</dt><dd>Bedrock geometry JSON · 6–38 elements per blade · 128²–256² textures</dd></dl>
+      <dl class="cell"><dt>Plugin route</dt><dd>Nexo 1.30.2 · items/katanas.yml · resource-pack layout (config, not a plugin)</dd></dl>
+      <dl class="cell"><dt>Art source</dt><dd>Blockbench .bbmodel · per-face UVs · zero-fix import</dd></dl>
+      <dl class="cell"><dt>Tooling</dt><dd>Build scripts · 2 validators · preview renderer · contact sheets</dd></dl>
+      <dl class="cell"><dt>Validation</dt><dd>18 Java checks · 11 Bedrock checks · reproducible on every build</dd></dl>
+      <dl class="cell"><dt>Verification</dt><dd>Real 26.4-pre-2 server boot · give-command checks · client test runs</dd></dl>
+      <dl class="cell"><dt>Delivery</dt><dd>Beginner-proof docs · PowerShell installer · test kit</dd></dl>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>By the numbers</h2>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>blades shipped</span></div>
+      <div class="stat"><b>2</b><span>editions, one asset set</span></div>
+      <div class="stat"><b>29</b><span>automated checks</span></div>
+      <div class="stat"><b>26.3→26.4</b><span>verified versions</span></div>
+    </div>
+    <p class="lead" style="margin-top:18px;font-size:13px">Cross-edition parity from a single asset set — most sellers do one edition. This set ships as a Java pack and a Bedrock add-on, plus an optional plugin config, from the same source.</p>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">I handle the engineering side — conversion, pack build, plugin configs and testing. Faentum builds every katana in Blockbench: geometry, silhouette, guard and handle detail, per-blade colour language and texture atlases. The pair is the product: one artist, one engineer, and a pipeline that takes art to a working, installable build in two editions. That combination is what a buyer pays for, not six sword models.</p>
+    <p class="lead">I do not claim to be a Java developer or to make plugins — until a Paper plugin with commands and listeners exists, the honest ceiling is resource packs, item models, add-ons and plugin configuration. Validated means automated checks and, where stated, a real engine load. Tested means a human saw it in a client. I keep that line visible so a buyer can trust the rest.</p>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <a href="../">← jhnslcc-studio.github.io</a> · <a href="https://github.com/jhnslcc-studio">GitHub</a>
+    <div class="note"><strong>Note on this page.</strong> Katana Pack is a collaboration: models and textures by Faentum; conversion, pack build, plugin configs and testing by DEV_JHNSLCC. The Bedrock .mcaddon is built and validated by tooling and has not yet been opened in a Bedrock client. The Nexo drop-in is built and validated and has never been booted on a live server. No price, licence tier, sales total, download count or timeline is claimed — terms are agreed in writing before work starts. If you reached this page looking for a previous build, the Java pack remains installable on 26.3 / 26.4-pre-2 with the give commands 7001–7006.</div>
+  </div>
+</footer>
+</body>
+</html>
