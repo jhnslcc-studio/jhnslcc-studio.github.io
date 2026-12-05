@@ -1,280 +1,2032 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DEV_JHNSLCC | Minecraft Full-Stack Developer — Cross-edition Item Packs</title>
-<meta name="theme-color" content="#05070d">
-<link rel="canonical" href="https://jhnslcc-studio.github.io/">
-<meta name="description" content="Minecraft Bedrock full-stack developer. Endstone plugins, behavior packs, resource packs and server fixes. Open for commissions.">
-<link rel="icon" type="image/png" sizes="96x96" href="img/dev-jhnslcc-logo-small.png">
-<link rel="apple-touch-icon" href="img/dev-jhnslcc-logo.png">
-<meta property="og:title" content="DEV_JHNSLCC | Minecraft Bedrock Developer">
-<meta property="og:description" content="Endstone plugins, behavior packs, resource packs and server fixes for Minecraft Bedrock. Open for commissions.">
-<meta property="og:image" content="https://jhnslcc-studio.github.io/img/og-1200x630.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#04060a">
+<title>DEV_JHNSLCC — Minecraft Full-Stack Developer</title>
+<meta name="description" content="DEV_JHNSLCC — Minecraft full-stack developer. Bedrock add-ons, Java resource packs, Endstone plugins and cross-edition item packs. Open for commissions.">
+<link rel="icon" href="./img/logo.png">
 <style>
-:root{--bg:#05070d;--panel:#0a1020;--line:#12304a;--cy:#00e5ff;--pu:#8a5cff;--tx:#e6f3ff;--mut:#88a0b8}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:400 16px/1.7 'JetBrains Mono',ui-monospace,Consolas,monospace}
-canvas{position:fixed;inset:0;z-index:-1}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:rgba(5,7,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font:900 20px 'Orbitron',sans-serif;letter-spacing:.04em;color:var(--cy);text-shadow:0 0 14px rgba(0,229,255,.6)}
-nav{display:flex;gap:22px;align-items:center;font-size:13px;font-weight:600}
-nav a:hover{color:var(--cy)}
-.btn{display:inline-block;padding:10px 18px;border-radius:8px;background:var(--cy);color:#001018;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 0 18px rgba(0,229,255,.35)}
-.btn.alt{background:transparent;color:var(--cy);border:1px solid var(--cy);box-shadow:none}
-.btn:hover{filter:brightness(1.12)}
-main{padding:0 5vw;max-width:1180px;margin:auto}
-.hero{padding:12vh 0 8vh}
-.hero p.tag{color:var(--mut);font-size:14px}
-h1{font:900 clamp(40px,8.4vw,104px)/1 'Orbitron',sans-serif;color:var(--cy);margin:18px 0 22px;text-shadow:0 0 28px rgba(0,229,255,.55),0 0 60px rgba(0,229,255,.25);animation:boot 1.1s steps(14) both}
-@keyframes boot{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.type{font-size:clamp(16px,2.4vw,24px);color:var(--cy);min-height:1.7em}
-.type i{display:inline-block;width:.6ch;height:1.1em;background:var(--cy);vertical-align:-.15em;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{max-width:62ch;margin:20px 0 30px;color:#c4d6e8;font-weight:600}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:56px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.stats .card strong{display:block;font:900 30px 'Orbitron',sans-serif;color:var(--cy)}
-.stats .card span{color:var(--mut);font-size:13px}
-section{padding:8vh 0 2vh}
-h2{font:900 clamp(26px,4vw,40px)/1.15 'Orbitron',sans-serif;margin-bottom:8px}
-.sub{color:var(--mut);margin-bottom:28px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card h3{font-size:17px;margin-bottom:6px;color:var(--cy)}
-.card p{color:#b7cade;font-size:14px}
-.proj{display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .2s}
-.proj:hover{border-color:var(--cy);box-shadow:0 0 24px rgba(0,229,255,.18)}
-.shot{width:100%;aspect-ratio:1280/660;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
-.chips b{font-weight:600;font-size:12px;padding:3px 10px;border:1px solid var(--pu);border-radius:99px;color:#c9b8ff}
-.contact{text-align:center;padding:9vh 0}
-.contact .cta{justify-content:center}
-.toast{margin-top:14px;min-height:1.5em;color:var(--cy);font-size:14px}
-footer{text-align:center;padding:28px 5vw 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
-@media(max-width:700px){nav a.hide{display:none}}
+  @property --ice {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #9fd4ff;
+  }
+  :root {
+    --bg: #04060a;
+    --fg: #e6eef5;
+    --muted: #6c7f91;
+    --ice: #9fd4ff;
+    --soft: #b9c6d2;
+    --line: rgba(230, 238, 245, 0.14);
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: --ice 1.2s var(--ease);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--fg); scrollbar-color: #1b2733 transparent; }
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body.loading { overflow: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 1px solid var(--ice); outline-offset: 4px; }
 
-/* ---- voxel background (original shapes, no Mojang assets) ---- */
-.vox{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
-  background:radial-gradient(60vw 50vh at 12% 8%,rgba(0,229,255,.14),transparent 70%),radial-gradient(55vw 55vh at 92% 92%,rgba(138,92,255,.18),transparent 70%)}
-.vox-floor{position:absolute;left:-50%;width:200%;bottom:-6%;height:70vh;
-  background-image:linear-gradient(rgba(0,229,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.2) 1px,transparent 1px);
-  background-size:64px 64px;transform:perspective(420px) rotateX(68deg);transform-origin:50% 100%;
-  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);
-  animation:voxgrid 7s linear infinite}
-@keyframes voxgrid{to{background-position:0 64px}}
-.vox-fl{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);opacity:var(--o,.5);
-  filter:drop-shadow(0 0 14px rgba(0,229,255,.3));animation:voxfloat var(--t,10s) ease-in-out var(--d,0s) infinite}
-@keyframes voxfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-@media(max-width:700px){.vox-fl.hm{display:none}}
+  .mono {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .muted { color: var(--muted); }
 
-/* ---- logo mark in header ---- */
-.logo{display:inline-flex;align-items:center;gap:10px}
-.logo img{width:38px;height:38px;border-radius:22%;display:block;box-shadow:0 0 14px rgba(0,229,255,.5)}
+  #gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  .vignette {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, transparent 45%, rgba(4, 6, 10, 0.9) 100%);
+  }
 
-/* ---- service icons ---- */
-.ico{width:48px;height:48px;margin-bottom:12px;filter:drop-shadow(0 0 8px rgba(0,229,255,.45))}
-#services .card{transition:transform .25s,border-color .25s,box-shadow .25s}
-#services .card:hover{transform:translateY(-4px);border-color:var(--cy);box-shadow:0 0 24px rgba(0,229,255,.16),0 0 50px rgba(138,92,255,.12)}
+  /* Loader */
+  #loader {
+    position: fixed; inset: 0; z-index: 50; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    transition: opacity 0.9s var(--ease), visibility 0.9s;
+  }
+  #loader.done { opacity: 0; visibility: hidden; }
+  #loader img { width: 48px; height: 48px; margin-bottom: 8px; opacity: 0.9; }
+  .loader-row { display: flex; gap: 48px; width: min(320px, 70vw); justify-content: space-between; }
+  .loader-bar { width: min(320px, 70vw); height: 1px; background: var(--line); overflow: hidden; }
+  .loader-bar i { display: block; height: 100%; width: 0%; background: var(--ice); }
 
-/* ---- project badges + contact facts ---- */
-.badge{align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:99px;border:1px solid var(--cy);color:var(--cy)}
-.badge.alt{border-color:var(--pu);color:#c9b8ff}
-.facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 26px}
-.facts span{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(10,16,32,.7);color:#c4d6e8}
-.facts b{color:var(--cy);font-weight:600}
+  /* HUD */
+  .hud {
+    position: fixed; left: 0; right: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    padding: 18px 28px; pointer-events: none;
+  }
+  .hud a, .hud button { pointer-events: auto; }
+  .hud-top { top: 0; }
+  .hud-bottom { bottom: 0; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo img { width: 26px; height: 26px; }
+  .hud nav { display: flex; gap: 24px; }
+  .hud nav a { color: var(--muted); transition: color 0.3s; }
+  .hud nav a:hover, .hud nav a.active { color: var(--fg); }
+  .progress { flex: 1; max-width: 240px; height: 1px; background: var(--line); }
+  .progress i { display: block; height: 100%; width: 0; background: var(--ice); }
+  .hud-bottom span { min-width: 160px; }
+  .hud-bottom span:last-child { text-align: right; }
 
-@media(prefers-reduced-motion:reduce){h1{animation:none}.type i{animation:none}html{scroll-behavior:smooth;scroll-padding-top:80px;scroll-behavior:auto}.vox-floor,.vox-fl{animation:none}#services .card{transition:none}#services .card:hover{transform:none}}
+  /* Panels */
+  main { position: relative; }
+  .panel {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center;
+    padding: 96px 28px;
+  }
+  .panel-inner { width: 100%; max-width: 1320px; margin: 0 auto; display: flex; }
+  .col { flex-direction: column; }
+
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .in .reveal { opacity: 1; transform: none; }
+
+  /* Hero */
+  .hero-inner { flex-direction: column; justify-content: space-between; min-height: calc(100svh - 192px); }
+  .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .name {
+    font-weight: 300; text-transform: uppercase;
+    font-size: clamp(56px, 12vw, 200px);
+    line-height: 0.86; letter-spacing: -0.05em;
+    position: relative; z-index: 2; text-shadow: 0 2px 24px rgba(4,6,10,0.8);
+  }
+  .name > span { display: block; }
+  .name > span + span { padding-left: 0.5em; }
+  .hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+  .status { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); }
+  .status i { width: 7px; height: 7px; background: var(--ice); box-shadow: 0 0 12px var(--ice); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .scroll-cue { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; color: var(--muted); }
+  .scroll-cue i { width: 1px; height: 48px; background: linear-gradient(var(--ice), transparent); animation: drip 2.2s var(--ease) infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* About */
+  .about .panel-inner { align-items: flex-start; gap: 40px; max-width: 1080px; }
+  .manifesto { font-weight: 300; font-size: clamp(26px, 3.6vw, 50px); line-height: 1.18; letter-spacing: -0.02em; text-wrap: pretty; }
+  .manifesto .w { opacity: 0.14; transition: opacity 0.5s var(--ease), color 0.5s; }
+  .manifesto .w.lit { opacity: 1; }
+  .manifesto .w.lit.hot { color: var(--ice); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; padding-top: 20px; border-top: 1px solid var(--line); }
+  .stats div { display: flex; flex-direction: column; gap: 6px; }
+  .stats dd { color: var(--muted); text-transform: none; letter-spacing: 0.02em; font-size: 13px; }
+
+  /* Services */
+  .services .panel-inner { gap: 40px; }
+  .services-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .services-head h2 { font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 5.6vw, 84px); line-height: 0.9; letter-spacing: -0.04em; }
+  .services-head p { max-width: 320px; color: var(--soft); }
+  .svc { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .svc li { display: flex; flex-direction: column; gap: 10px; padding: 24px 0; border-top: 1px solid var(--line); }
+  .svc h3 { font-weight: 400; font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; }
+  .svc p { color: var(--soft); font-size: 15px; text-wrap: pretty; }
+  .svc .tag { color: var(--ice); }
+
+  /* Projects */
+  .copy { max-width: 450px; display: flex; flex-direction: column; gap: 18px; }
+  .project[data-side="left"] .copy { margin-right: auto; }
+  .project[data-side="right"] .copy { margin-left: auto; }
+  .kicker { display: flex; gap: 12px; flex-wrap: wrap; }
+  .kicker .feat { color: var(--ice); }
+  .cover {
+    position: relative; width: 220px; aspect-ratio: 1280 / 660; overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--ice) 40%, transparent);
+    box-shadow: 0 0 32px color-mix(in srgb, var(--ice) 18%, transparent);
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+  .cover figcaption { position: absolute; left: 8px; bottom: 6px; color: var(--fg); text-shadow: 0 1px 6px rgba(0,0,0,0.8); font-size: 10px; }
+  .copy:hover .cover img { transform: scale(1.06); }
+  .title { font-weight: 300; text-transform: uppercase; font-size: clamp(42px, 6vw, 92px); line-height: 0.9; letter-spacing: -0.04em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .meta dt { color: var(--muted); }
+  .desc { color: var(--soft); text-wrap: pretty; }
+  .credit { color: var(--muted); text-transform: none; letter-spacing: 0.02em; }
+  .cta { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; padding: 12px 18px; border: 1px solid var(--line); transition: border-color 0.3s, background 0.3s; }
+  .cta:hover { border-color: var(--ice); background: color-mix(in srgb, var(--ice) 8%, transparent); }
+  .cta span[aria-hidden] { transition: transform 0.3s var(--ease); }
+  .cta:hover span[aria-hidden] { transform: translateX(4px); }
+
+  /* Contact */
+  .contact-inner { justify-content: flex-end; gap: 26px; min-height: calc(100svh - 192px); }
+  .contact-copy { display: flex; flex-direction: column; gap: 26px; max-width: 760px; }
+  .contact-h { font-weight: 300; text-transform: uppercase; font-size: clamp(40px, 6vw, 92px); line-height: 0.9; letter-spacing: -0.04em; }
+  .contact-lead { color: var(--soft); max-width: 460px; }
+  .email {
+    font-weight: 300; font-size: clamp(20px, 3.2vw, 48px); line-height: 1.1; letter-spacing: -0.03em;
+    align-self: flex-start; border-bottom: 1px solid var(--line);
+    transition: border-color 0.4s, color 0.4s; overflow-wrap: anywhere;
+  }
+  .email:hover { border-color: var(--ice); color: var(--ice); }
+  .details { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+  .details dt { color: var(--muted); }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .chip { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); transition: border-color 0.3s, color 0.3s; }
+  .chip:hover { border-color: var(--ice); color: var(--ice); }
+  .toast { min-height: 1.4em; color: var(--ice); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+  .no-gl #gl { display: none; }
+
+  @media (max-width: 900px) { .svc { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 767px) {
+    .hud { padding: 14px 18px; }
+    .hud nav { gap: 14px; }
+    .hud nav a.hide-sm { display: none; }
+    .hud-bottom .progress { display: none; }
+    .hud-bottom span { min-width: 0; }
+    .panel { padding: 84px 18px; }
+    .project { align-items: flex-end; }
+    .copy {
+      max-width: none; padding: 20px; gap: 14px;
+      background: rgba(4, 6, 10, 0.62);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+    }
+    .cover { width: 150px; }
+    .name > span + span { padding-left: 0.25em; }
+    .row.bottom { flex-direction: column; align-items: flex-start; }
+    .hero-side, .scroll-cue { align-items: flex-start; text-align: left; }
+    .stats, .svc { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transform: none; transition: opacity 0.4s; }
+    .scroll-cue i, .status i { animation: none; }
+  }
 </style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 </head>
-<body>
-<!-- icon sprite + voxel background -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="icg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
-  </defs>
-  <symbol id="ic-plugin" viewBox="0 0 48 48" fill="none" stroke="url(#icg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 5v11M30 5v11M11 16h26v7a13 13 0 0 1-26 0z"/><path d="M24 36v8"/>
-  </symbol>
-  <symbol id="ic-behavior" viewBox="0 0 48 48" fill="none" stroke="url(#icg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 4l18 10v20L24 44 6 34V14z"/><path d="M6 14l18 10 18-10M24 24v20"/>
-  </symbol>
-  <symbol id="ic-resource" viewBox="0 0 48 48" fill="none" stroke="url(#icg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 6l18 9-18 9-18-9z"/><path d="M6 24l18 9 18-9"/><path d="M6 33l18 9 18-9"/>
-  </symbol>
-  <symbol id="ic-fix" viewBox="0 0 48 48" fill="none" stroke="url(#icg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M31 6a10 10 0 0 0-9 14L6 36l6 6 16-16a10 10 0 0 0 14-9l-7 7-6-1-1-6z"/>
-  </symbol>
-  <symbol id="ic-api" viewBox="0 0 48 48" fill="none" stroke="url(#icg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="10" cy="24" r="5"/><circle cx="38" cy="11" r="5"/><circle cx="38" cy="37" r="5"/><path d="M15 22l18-9M15 26l18 9"/>
-  </symbol>
-  <symbol id="ic-tools" viewBox="0 0 48 48" fill="none" stroke="url(#icg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 18h38M16 26l-4 4 4 4M26 34h8"/>
-  </symbol>
-  <symbol id="vx-cube" viewBox="0 0 100 100">
-    <polygon points="50,6 92,30 50,54 8,30" fill="rgba(0,229,255,.26)" stroke="url(#icg)" stroke-width="1.6" stroke-linejoin="round"/>
-    <polygon points="8,30 50,54 50,98 8,74" fill="rgba(138,92,255,.24)" stroke="url(#icg)" stroke-width="1.6" stroke-linejoin="round"/>
-    <polygon points="92,30 50,54 50,98 92,74" fill="rgba(0,229,255,.08)" stroke="url(#icg)" stroke-width="1.6" stroke-linejoin="round"/>
-  </symbol>
-  <symbol id="vx-island" viewBox="0 0 140 120">
-    <polygon points="10,52 70,88 130,52 70,116" fill="rgba(138,92,255,.18)" stroke="url(#icg)" stroke-width="1.5" stroke-linejoin="round"/>
-    <polygon points="70,22 130,50 70,78 10,50" fill="rgba(0,229,255,.22)" stroke="url(#icg)" stroke-width="1.6" stroke-linejoin="round"/>
-    <polygon points="10,50 70,78 70,90 10,62" fill="rgba(138,92,255,.30)" stroke="url(#icg)" stroke-width="1.5" stroke-linejoin="round"/>
-    <polygon points="130,50 70,78 70,90 130,62" fill="rgba(0,229,255,.10)" stroke="url(#icg)" stroke-width="1.5" stroke-linejoin="round"/>
-    <use href="#vx-cube" x="52" y="6" width="30" height="30"/><use href="#vx-cube" x="84" y="24" width="22" height="22"/>
-  </symbol>
-</svg>
-<div class="vox" aria-hidden="true">
-  <div class="vox-floor"></div>
-  <svg class="vox-fl"       style="--x:5%;  --y:18%; --s:100px; --d:0s;  --t:9s;  --o:.55"><use href="#vx-cube"/></svg>
-  <svg class="vox-fl hm"    style="--x:86%; --y:12%; --s:64px;  --d:-3s; --t:11s; --o:.45"><use href="#vx-cube"/></svg>
-  <svg class="vox-fl hm"    style="--x:74%; --y:52%; --s:44px;  --d:-5s; --t:8s;  --o:.4"><use href="#vx-cube"/></svg>
-  <svg class="vox-fl"       style="--x:16%; --y:64%; --s:50px;  --d:-2s; --t:10s; --o:.4"><use href="#vx-cube"/></svg>
-  <svg class="vox-fl"       style="--x:70%; --y:54%; --s:200px; --d:-1s; --t:13s; --o:.5"><use href="#vx-island"/></svg>
-  <svg class="vox-fl hm"    style="--x:1%;  --y:44%; --s:140px; --d:-4s; --t:14s; --o:.4"><use href="#vx-island"/></svg>
-</div>
-<canvas id="sky" aria-hidden="true"></canvas>
-<header>
-  <a class="logo" href="#top"><img src="img/dev-jhnslcc-logo-small.png" alt="" width="38" height="38">DEV_JHNSLCC</a>
-  <nav>
-    <a class="hide" href="#services">Services</a>
-    <a class="hide" href="#projects">Projects</a>
-    <a class="btn" href="#contact">Contact</a>
-  </nav>
-</header>
-<main id="top">
-  <div class="hero">
-    <p class="tag">Minecraft Full-Stack Developer · Cross-edition Item Packs · Server Solutions Engineer</p>
-    <p class="kicker" style="letter-spacing:.12em;text-transform:uppercase;color:var(--cy);font:600 12px JetBrains Mono,monospace">Build. Innovate. Optimize.</p><h1>Minecraft Full-Stack Development</h1>
-    <div class="type" id="type" aria-live="off"></div>
-    <p class="lead">Bedrock add-ons end to end. Java resource packs and plugin configs — same models, both editions from one asset set with 3D artist Faentum. I turn ideas into working systems for server owners.</p>
-    <div class="cta">
-      <a class="btn" href="#projects">See my projects</a>
-      <a class="btn alt" href="#contact">Request a quote</a>
-    </div>
-    <div class="stats">
-      <div class="card"><strong>Cross-edition</strong><span>Bedrock + Java from one asset set</span></div>
-      <div class="card"><strong>29 checks</strong><span>18 Java + 11 Bedrock validated, 26.4-pre-2 boot</span></div>
-      <div class="card"><strong>Open</strong><span>For commissions and long-term work</span></div>
-    </div>
-    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-      <span style="font-size:11px;padding:4px 10px;border:1px solid rgba(123,160,91,.35);border-radius:99px;color:#7ba05b;background:rgba(123,160,91,.08)">✓ Cross-edition pipeline unlocked</span>
-      <span style="font-size:11px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mut)">Faentum × DEV_JHNSLCC</span>
-    </div>
+<body class="loading">
+  <div id="loader" role="status" aria-live="polite">
+    <img src="./img/logo.png" alt="" width="48" height="48">
+    <div class="loader-row mono"><span id="loader-label">Loading chunks</span><span id="loader-pct">000</span></div>
+    <div class="loader-bar"><i id="loader-bar"></i></div>
   </div>
 
-  <section id="services">
-    <h2>What I build</h2>
-    <p class="sub">Pick one service or combine them into a full server solution.</p>
-    <div class="grid">
-      <div class="card" style="border-color:rgba(123,160,91,.28)"><svg class="ico" aria-hidden="true"><use href="#ic-resource"/></svg><h3>Cross-edition item packs</h3><p>Java resource pack + Bedrock .mcaddon from one Blockbench set. custom_model_data 7001–7006, format [97,0]–[104,0]. <span style="color:var(--moss)">New — Katana Pack</span></p></div>
-      <div class="card"><svg class="ico" aria-hidden="true"><use href="#ic-plugin"/></svg><h3>Plugin development</h3><p>Custom features, mechanics, commands, events, and server-side systems.</p></div>
-      <div class="card"><svg class="ico" aria-hidden="true"><use href="#ic-behavior"/></svg><h3>Behavior packs</h3><p>Custom entities, items, behaviors, and gameplay mechanics.</p></div>
-      <div class="card"><svg class="ico" aria-hidden="true"><use href="#ic-tools"/></svg><h3>Pipeline & validation</h3><p>Blockbench → Java/Bedrock → 18+11 automated checks → real-engine boot → installer + test kit.</p></div>
-      <div class="card"><svg class="ico" aria-hidden="true"><use href="#ic-fix"/></svg><h3>Fixes and optimization</h3><p>Debugging, compatibility, and performance work on live servers.</p></div>
-      <div class="card"><svg class="ico" aria-hidden="true"><use href="#ic-api"/></svg><h3>Plugin configs</h3><p>Nexo / ItemsAdder / Oraxen item definitions + pack layout. Configuration, not plugin authoring.</p></div>
-    </div>
-  </section>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="sub">Bedrock add-ons and Java resource packs — same models, both editions from one asset set.</p>
-    <div class="grid">
-            <a class="card proj" href="katana/" style="order:-1;border-color:rgba(123,160,91,.28);box-shadow:0 0 0 1px rgba(123,160,91,.12), 0 10px 36px rgba(123,160,91,.12), 0 0 60px rgba(123,160,91,.08)">
-        <div style="width:100%;aspect-ratio:1280/660;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#0f1113"><img src="img/katana-pack.jpg" alt="Katana Pack — six neon katana 3D models: Solaris Edge, Surge Blade, Venom Sting, Arc Fang, Cyber Trace, Blaze Cutter" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy"></div><span class="badge" style="border-color:rgba(123,160,91,.45);color:#7ba05b">2026 - Cross-edition - Featured</span><h3>Katana Pack</h3>
-        <p>Six-item neon katana pack — Java resource pack and Bedrock .mcaddon from one asset set. 18 + 11 checks. Bedrock add-ons end to end. Java resource packs and plugin configs.</p>
-        <div class="chips"><b>Bedrock</b><b>Java</b><b>Resource Pack</b></div>
-        <div style="font-size:11px;color:var(--mut);margin-top:10px;padding-top:8px;border-top:1px solid var(--line)">Models & textures by Faentum · Conversion & pack build by DEV_JHNSLCC</div>
-      </a>
-      <div class="card proj">
-        <img class="shot" src="img/breeze-bedrock.jpg" alt="Breeze Bedrock lobby with the server title, shop and leaderboard signs" loading="lazy"><span class="badge alt">Client project</span><h3>Breeze Bedrock</h3>
-        <p>Free-for-all PvP arena server for Minecraft Bedrock, built for a client.</p>
-        <div class="chips"><b>Minecraft Bedrock</b><b>PvP</b><b>Free-for-all</b></div>
-      </div>
-      <a class="card proj" href="https://github.com/jhnslcc-studio/CNMB-ARENA-SERVER" target="_blank" rel="noopener">
-        <img class="shot" src="img/cnmb-arena.jpg" alt="CNMB ARENA waiting lobby showing 1 of 2 players joined and a role boost message" loading="lazy"><span class="badge">Built by me</span><h3>CNMB ARENA</h3>
-        <p>Tag team match system with a custom behavior pack and resource pack. View the code on GitHub.</p>
-        <div class="chips"><b>Behavior pack</b><b>Resource pack</b><b>JavaScript</b></div>
-      </a>
-            <a class="card proj" href="https://github.com/jhnslcc-studio/kit-starter" target="_blank" rel="noopener">
-        <img class="shot" src="img/kit-starter.jpg" alt="Kit Starter in Breeze lobby showing kit items" loading="lazy"><span class="badge">2026 - Endstone Python</span><h3>Kit Starter</h3>
-        <p>/kit starter - 60s cooldown, typed. First Endstone proof.</p>
-        <div class="chips"><b>Python</b><b>Endstone</b></div>
-      </a>
-      <a class="card proj" href="https://github.com/jhnslcc-studio/welcome-bot" target="_blank" rel="noopener">
-        <img class="shot" src="img/welcome-bot.jpg" alt="Welcome Bot Discord welcome embed" loading="lazy"><span class="badge">2026 - Discord Bot</span><h3>Welcome Bot</h3>
-        <p>Autorole + welcome embed + join log - slash /welcome. First Discord proof.</p>
-        <div class="chips"><b>Python</b><b>discord.py</b></div>
-      </a>
-      <a class="card proj" href="valkyren/" style="border-color:rgba(123,160,91,.28);box-shadow:0 0 0 1px rgba(123,160,91,.12), 0 10px 36px rgba(123,160,91,.12), 0 0 60px rgba(123,160,91,.08)">
-        <div class="shot" style="height:180px;background:radial-gradient(ellipse at 50% 30%, rgba(123,160,91,.22) 0%, rgba(123,160,91,.08) 32%, rgba(123,160,91,.02) 52%, transparent 72%), #0f1113;display:flex;align-items:center;justify-content:center;gap:10px;border-bottom:1px solid var(--line)"><svg width="54" height="54" viewBox="0 0 54 54" role="img" aria-label="Valkyren mark"><rect x="1" y="1" width="52" height="52" fill="none" stroke="#2f363c" stroke-width="1.5"/><path d="M8 8h6M8 8v6M46 8h-6M46 8v6M8 46h6M8 46v-6M46 46h-6M46 46v-6" fill="none" stroke="#3c454c" stroke-width="1.5"/><path d="M27 15 L38 21 L27 27 L16 21 Z" fill="none" stroke="#7ba05b" stroke-width="1.75"/><path d="M16 27 L27 33 L38 27" fill="none" stroke="#5d7a45" stroke-width="1.75"/><path d="M16 33 L27 39 L38 33" fill="none" stroke="#41573a" stroke-width="1.75"/><rect x="25" y="24" width="4" height="12" fill="#7ba05b" opacity="0.18"/></svg><span style="font:700 12px Orbitron,sans-serif;letter-spacing:.06em;color:#7ba05b">VALKYREN</span></div><span class="badge">2026 - Crossplay - Featured</span><h3>Valkyren Survival</h3>
-        <p>Crossplay server - built on a purchased setup, brought to Bedrock parity. Geyser/Floodgate + 75 plugins.</p>
-        <div class="chips"><b>Paper 26.2</b><b>Geyser</b><b>Economy</b></div>
-      </a>
-    </div>
-  </section>
+  <header class="hud hud-top mono">
+    <a href="#hero" class="logo"><img src="./img/logo.png" alt="" width="26" height="26"><span class="scramble" id="logo-text"></span></a>
+    <nav aria-label="Primary">
+      <a href="#about" class="hide-sm"><span class="scramble">About</span></a>
+      <a href="#services"><span class="scramble">Services</span></a>
+      <a href="#work"><span class="scramble">Work</span></a>
+      <a href="#contact"><span class="scramble">Contact</span></a>
+    </nav>
+  </header>
 
-  <section id="contact" class="contact">
-    <h2>Need something built?</h2>
-    <p class="sub" style="margin-inline:auto">Send your server platform, what you need, and your deadline. I will reply with a quote.</p>
-    <div class="facts">
-      <span><b>Focus:</b> Minecraft Bedrock</span>
-      <span><b>Stack:</b> Python  -  JS/TS  -  JSON</span>
-      <span><b>Pricing:</b> quote per task</span>
-      <span><b>Availability:</b> all week (UTC+8)</span>
-    </div>
-    <div class="cta">
-      <button class="btn" id="copy" type="button">Copy Discord: DEV_JHNSLCC</button>
-      <a class="btn alt" href="mailto:johnjestersalac123@gmail.com">Email me</a>
-      <a class="btn alt" href="https://github.com/jhnslcc-studio" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn alt" href="https://builtbybit.com/threads/for-hire-minecraft-bedrock-developer-endstone-plugins-python-behavior-resource-packs-server-fixes.744883/" target="_blank" rel="noopener">BuiltByBit</a>
-    </div>
-    <div class="toast" id="toast" role="status"></div>
-  </section>
-</main>
-<footer>DEV_JHNSLCC  -  2026</footer>
+  <div class="hud hud-bottom mono" aria-hidden="true">
+    <span id="hud-section">00 / Spawn</span>
+    <div class="progress"><i id="progress-bar"></i></div>
+    <span id="hud-depth">Y 064</span>
+  </div>
 
-<script>
-(function(){
-  var phrases=["const focus = 'Minecraft Bedrock';","plugins.build('Endstone');","server.optimize();","commissions.open = true;"];
-  var el=document.getElementById('type'),p=0,c=0,del=false;
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still){el.textContent=phrases[0];}
-  else{(function tick(){
-    var s=phrases[p];
-    el.innerHTML=s.slice(0,c)+'<i></i>';
-    if(!del&&c<s.length){c++;setTimeout(tick,60);}
-    else if(!del){del=true;setTimeout(tick,1600);}
-    else if(c>0){c--;setTimeout(tick,28);}
-    else{del=false;p=(p+1)%phrases.length;setTimeout(tick,300);}
-  })();}
+  <main id="content"></main>
 
-  document.getElementById('copy').addEventListener('click',function(){
-    var t=document.getElementById('toast');
-    function ok(){t.textContent='Copied. Add DEV_JHNSLCC on Discord and send me your project details.';}
-    function fail(){t.textContent='Could not copy. My Discord username is DEV_JHNSLCC.';}
-    try{navigator.clipboard.writeText('DEV_JHNSLCC').then(ok,fail);}catch(e){fail();}
+<script type="module">
+  /* ============================================================
+     PORTFOLIO CONTENT
+     ============================================================ */
+  const ICE = { accent: "#9fd4ff", particles: ["#e6f4ff", "#9fd4ff", "#cfe6ff"], mode: "snow" };
+
+  const PORTFOLIO = {
+    name: ["DEV_", "JHNSLCC"],
+    role: "Minecraft Full-Stack Developer",
+    status: "Open for commissions",
+    about:
+      "Bedrock add-ons end to end. Java resource packs and plugin configs — same models, both editions, from one asset set with 3D artist Faentum. I turn ideas into working systems for server owners.",
+    highlight: ["Bedrock", "Java", "both", "editions,", "working", "systems"],
+    stats: [
+      ["Cross-edition", "Bedrock + Java from one asset set"],
+      ["29 checks", "18 Java + 11 Bedrock validated, 26.4-pre-2 boot"],
+      ["Open", "For commissions and long-term work"],
+    ],
+    services: [
+      { title: "Cross-edition item packs", desc: "Java resource pack + Bedrock .mcaddon from one Blockbench set. custom_model_data 7001–7006, format [97,0]–[104,0].", tag: "New — Katana Pack" },
+      { title: "Plugin development", desc: "Custom features, mechanics, commands, events, and server-side systems." },
+      { title: "Behavior packs", desc: "Custom entities, items, behaviors, and gameplay mechanics." },
+      { title: "Pipeline & validation", desc: "Blockbench → Java/Bedrock → 18 + 11 automated checks → real-engine boot → installer + test kit." },
+      { title: "Fixes and optimization", desc: "Debugging, compatibility, and performance work on live servers." },
+      { title: "Plugin configs", desc: "Nexo / ItemsAdder / Oraxen item definitions + pack layout. Configuration, not plugin authoring." },
+    ],
+    projects: [
+      {
+        title: "Breeze Bedrock",
+        model: "knight",
+        cover: "./img/cover-breeze-bedrock.jpg",
+        coverAlt: "Breeze Bedrock lobby with the server title, shop and leaderboard signs",
+        theme: { accent: "#ff4a4a", particles: ["#ff2a2a", "#ff7a2a", "#ffb347"], mode: "embers" },
+        kicker: ["Client project"],
+        meta: [["Platform", "Minecraft Bedrock"], ["Mode", "PvP · Free-for-all"]],
+        desc: "Free-for-all PvP arena server for Minecraft Bedrock, built for a client.",
+      },
+      {
+        title: "Katana Pack",
+        model: "katanas",
+        cover: "./img/cover-katana-pack.jpg",
+        coverAlt: "Katana Pack — six neon katana 3D models: Solaris Edge, Surge Blade, Venom Sting, Arc Fang, Cyber Trace, Blaze Cutter",
+        theme: { accent: "#c8f56a", particles: ["#ff4fd8", "#3ff0e6", "#c6ff3a", "#7fe8ff", "#3a7bff", "#ffa020"], mode: "orbit" },
+        kicker: ["2026", "Cross-edition"],
+        featured: true,
+        meta: [["Editions", "Bedrock · Java"], ["Type", "Resource pack"], ["Checks", "18 + 11"]],
+        desc: "Six-item neon katana pack — Java resource pack and Bedrock .mcaddon built from one asset set and validated by 29 automated checks.",
+        credit: "Models & textures by Faentum · Conversion & pack build by DEV_JHNSLCC",
+        url: "https://jhnslcc-studio.github.io/katana/",
+        cta: "View pack",
+      },
+      {
+        title: "Valkyren Survival",
+        model: "grass",
+        theme: { accent: "#9cc86f", particles: ["#b6ff6a", "#eaff8a", "#7ba05b"], mode: "fireflies" },
+        kicker: ["2026", "Crossplay"],
+        featured: true,
+        meta: [["Platform", "Paper 26.2"], ["Bridge", "Geyser / Floodgate"], ["Plugins", "75"]],
+        desc: "Crossplay survival server built on a purchased setup and brought to Bedrock parity, with a full economy.",
+        url: "https://jhnslcc-studio.github.io/valkyren/",
+        cta: "View server",
+      },
+      {
+        title: "CNMB Arena",
+        model: "sword",
+        cover: "./img/cover-cnmb-arena.jpg",
+        coverAlt: "CNMB ARENA waiting lobby showing 1 of 2 players joined and a role boost message",
+        theme: { accent: "#7ee0f4", particles: ["#86b4fe", "#7ee0f4", "#ffe94a", "#ffffff"], mode: "sparkle" },
+        kicker: ["Built by me"],
+        meta: [["Stack", "@minecraft/server · JS"], ["Includes", "Behavior + resource pack"]],
+        desc: "Tag-team match system for Minecraft Bedrock, built with the Script API, custom entities and a custom resource pack.",
+        url: "https://github.com/jhnslcc-studio/CNMB-ARENA-SERVER",
+        cta: "View code",
+      },
+      {
+        title: "Kit Starter",
+        model: "chest",
+        cover: "./img/cover-kit-starter.jpg",
+        coverAlt: "Kit Starter in Breeze lobby showing kit items",
+        theme: { accent: "#ffcc4d", particles: ["#ffcc4d", "#6fdaeb", "#55ff55"], mode: "embers" },
+        kicker: ["2026", "Endstone"],
+        meta: [["Stack", "Endstone · Python"], ["Command", "/kit starter"]],
+        desc: "Starter kit command with a typed 60-second cooldown — my first Endstone plugin proof.",
+        url: "https://github.com/jhnslcc-studio/kit-starter",
+        cta: "View code",
+      },
+      {
+        title: "Welcome Bot",
+        model: "bot",
+        cover: "./img/cover-welcome-bot.jpg",
+        coverAlt: "Welcome Bot Discord welcome embed",
+        theme: { accent: "#8b93ff", particles: ["#5865f2", "#ed4245", "#00c8d8", "#ffffff"], mode: "bubbles" },
+        kicker: ["2026", "Discord"],
+        meta: [["Stack", "Python · discord.py"], ["Command", "/welcome"]],
+        desc: "Autorole, welcome embed and join log for community servers — my first Discord bot proof.",
+        url: "https://github.com/jhnslcc-studio/welcome-bot",
+        cta: "View code",
+      },
+    ],
+    contact: {
+      lead: "Send your server platform, what you need, and your deadline. I will reply with a quote.",
+      email: "johnjestersalac123@gmail.com",
+      discord: "DEV_JHNSLCC",
+      details: [["Focus", "Minecraft Bedrock"], ["Stack", "Python · JS/TS · JSON"], ["Pricing", "Quote per task"], ["Availability", "All week (UTC+8)"]],
+      links: [
+        { label: "GitHub", url: "https://github.com/jhnslcc-studio" },
+        { label: "BuiltByBit", url: "https://builtbybit.com/threads/for-hire-minecraft-bedrock-developer-endstone-plugins-python-behavior-resource-packs-server-fixes.744883/" },
+      ],
+    },
+  };
+  /* ============================================================ */
+
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const pad = (n) => String(n).padStart(2, "0");
+  const fullName = PORTFOLIO.name.join("");
+  const year = new Date().getFullYear();
+  const ext = (url) => (/^https?:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : "");
+
+  const SECTIONS = [
+    { kind: "hero", label: "Spawn", theme: ICE },
+    { kind: "about", label: "About", theme: ICE },
+    { kind: "services", label: "Services", theme: ICE },
+    ...PORTFOLIO.projects.map((p, i) => ({ kind: "project", side: i % 2 === 0 ? "left" : "right", p, i, label: p.title, theme: p.theme })),
+    { kind: "contact", label: "Contact", theme: ICE },
+  ];
+
+  const dl = (pairs, cls) => `<dl class="${cls} mono">${pairs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+
+  function renderSection(s, index) {
+    if (s.kind === "hero") {
+      return `
+      <section class="panel hero" id="hero" data-index="${index}" aria-label="Introduction">
+        <div class="panel-inner hero-inner">
+          <div class="row mono">
+            <span class="reveal" style="--i:0"><span class="scramble">Portfolio ©${year}</span></span>
+            <span class="reveal" style="--i:1"><span class="scramble">${esc(PORTFOLIO.role)}</span></span>
+          </div>
+          <div class="row bottom">
+            <h1 class="name" aria-label="${esc(fullName)}, ${esc(PORTFOLIO.role)}">
+              ${PORTFOLIO.name.map((n, i) => `<span class="reveal" style="--i:${i + 2}"><span class="scramble">${esc(n)}</span></span>`).join("")}
+            </h1>
+            <div class="hero-side mono reveal" style="--i:4">
+              <span class="status"><i aria-hidden="true"></i><span class="scramble">${esc(PORTFOLIO.status)}</span></span>
+              <span class="muted">Bedrock · Java · Endstone</span>
+              <div class="scroll-cue"><span>Scroll to descend</span><i></i></div>
+            </div>
+          </div>
+        </div>
+      </section>`;
+    }
+    if (s.kind === "about") {
+      const hot = new Set(PORTFOLIO.highlight.map((w) => w.toLowerCase()));
+      const words = PORTFOLIO.about.split(/\s+/).map((w) => `<span class="w${hot.has(w.toLowerCase()) ? " hot" : ""}">${esc(w)}</span>`).join(" ");
+      return `
+      <section class="panel about" id="about" data-index="${index}" aria-labelledby="about-h">
+        <div class="panel-inner col">
+          <h2 id="about-h" class="mono muted reveal"><span class="scramble">About — Minecraft full-stack development</span></h2>
+          <p class="manifesto">${words}</p>
+          <div class="reveal" style="--i:2; width:100%">${dl(PORTFOLIO.stats, "stats")}</div>
+        </div>
+      </section>`;
+    }
+    if (s.kind === "services") {
+      return `
+      <section class="panel services" id="services" data-index="${index}" aria-labelledby="svc-h">
+        <div class="panel-inner col">
+          <div class="services-head">
+            <div class="reveal" style="display:flex;flex-direction:column;gap:16px">
+              <p class="mono muted"><span class="scramble">Services — ${pad(PORTFOLIO.services.length)}</span></p>
+              <h2 id="svc-h"><span class="scramble">What I build</span></h2>
+            </div>
+            <p class="reveal" style="--i:1">Pick one service or combine them into a full server solution.</p>
+          </div>
+          <ul class="svc">
+            ${PORTFOLIO.services.map((sv, i) => `
+              <li class="reveal" style="--i:${i + 2}">
+                <h3>${esc(sv.title)}</h3>
+                <p>${esc(sv.desc)}</p>
+                ${sv.tag ? `<span class="mono tag">${esc(sv.tag)}</span>` : ""}
+              </li>`).join("")}
+          </ul>
+        </div>
+      </section>`;
+    }
+    if (s.kind === "project") {
+      const { p, i } = s;
+      const n = PORTFOLIO.projects.length;
+      return `
+      <section class="panel project" id="${i === 0 ? "work" : `project-${i + 1}`}" data-index="${index}" data-side="${s.side}" aria-labelledby="proj-${i}">
+        <div class="panel-inner">
+          <article class="copy">
+            <p class="kicker mono muted reveal" style="--i:0">
+              <span class="scramble">Project ${pad(i + 1)} / ${pad(n)}</span>
+              ${p.kicker.map((k) => `<span>${esc(k)}</span>`).join("")}
+              ${p.featured ? `<span class="feat">Featured</span>` : ""}
+            </p>
+            ${p.cover ? `<figure class="cover reveal" style="--i:1"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt)}" loading="lazy" width="900" height="464"></figure>` : ""}
+            <h2 class="title reveal" id="proj-${i}" style="--i:1"><span class="scramble">${esc(p.title)}</span></h2>
+            <div class="reveal" style="--i:2">${dl(p.meta, "meta")}</div>
+            <p class="desc reveal" style="--i:3">${esc(p.desc)}</p>
+            ${p.credit ? `<p class="credit mono reveal" style="--i:3">${esc(p.credit)}</p>` : ""}
+            ${p.url ? `<a class="cta mono reveal" style="--i:4" href="${esc(p.url)}"${ext(p.url)}><span class="scramble">${esc(p.cta ?? "View project")}</span><span aria-hidden="true">→</span></a>` : ""}
+          </article>
+        </div>
+      </section>`;
+    }
+    const c = PORTFOLIO.contact;
+    return `
+      <section class="panel contact" id="contact" data-index="${index}" aria-labelledby="contact-h">
+        <div class="panel-inner col contact-inner">
+          <div class="contact-copy">
+            <p class="mono muted reveal" style="--i:0"><span class="scramble">Contact — ${esc(PORTFOLIO.status)}</span></p>
+            <h2 id="contact-h" class="contact-h reveal" style="--i:1"><span class="scramble">Need something built?</span></h2>
+            <p class="contact-lead reveal" style="--i:2">${esc(c.lead)}</p>
+            <a class="email reveal" style="--i:3" href="mailto:${esc(c.email)}"><span class="scramble">${esc(c.email)}</span></a>
+            <div class="reveal" style="--i:4">${dl(c.details, "details")}</div>
+            <div class="reveal" style="--i:5; display:flex; flex-direction:column; gap:10px">
+              <ul class="links mono">
+                <li><button type="button" class="chip" id="copy-discord"><span class="scramble">Copy Discord: ${esc(c.discord)}</span></button></li>
+                ${c.links.map((l) => `<li><a class="chip" href="${esc(l.url)}"${ext(l.url)}><span class="scramble">${esc(l.label)}</span></a></li>`).join("")}
+              </ul>
+              <p class="toast mono" id="toast" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+          <footer class="foot mono muted reveal" style="--i:6">
+            <span>${esc(fullName)} — ${year}</span>
+            <a href="#hero"><span class="scramble">Back to spawn ↑</span></a>
+          </footer>
+        </div>
+      </section>`;
+  }
+
+  document.getElementById("content").innerHTML = SECTIONS.map(renderSection).join("");
+  document.getElementById("logo-text").textContent = fullName;
+  const panels = [...document.querySelectorAll(".panel")];
+
+  /* Discord copy */
+  const toast = document.getElementById("toast");
+  document.getElementById("copy-discord").addEventListener("click", async () => {
+    const name = PORTFOLIO.contact.discord;
+    try {
+      await navigator.clipboard.writeText(name);
+      toast.textContent = `Copied. Add ${name} on Discord and send me your project details.`;
+    } catch {
+      toast.textContent = `Could not copy. My Discord username is ${name}.`;
+    }
   });
 
-  var cv=document.getElementById('sky'),x=cv.getContext('2d'),W,H,st=[];
-  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;st=[];
-    for(var i=0;i<Math.min(140,W*H/9000);i++)st.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,v:Math.random()*.15+.03});}
-  function draw(){x.clearRect(0,0,W,H);
-    for(var i=0;i<st.length;i++){var s=st[i];x.fillStyle='rgba(120,220,255,'+(s.r/2).toFixed(2)+')';
-      x.fillRect(s.x,s.y,s.r,s.r);if(!still){s.y+=s.v;if(s.y>H)s.y=0;}}
-    if(!still)requestAnimationFrame(draw);}
-  addEventListener('resize',function(){size();if(still)draw();});
-  size();draw();
-})();
+  /* Text scramble */
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/\\_<>*+=";
+  function scramble(el, duration = 700) {
+    if (reduceMotion) return;
+    const final = el.dataset.text ?? el.textContent;
+    el.dataset.text = final;
+    cancelAnimationFrame(el._raf);
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const revealed = Math.floor(p * final.length);
+      let out = "";
+      for (let i = 0; i < final.length; i++) {
+        const ch = final[i];
+        out += i < revealed || ch === " " ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = out;
+      if (p < 1) el._raf = requestAnimationFrame(step);
+    };
+    el._raf = requestAnimationFrame(step);
+  }
+  document.querySelectorAll(".scramble").forEach((el) => {
+    const target = el.closest("a, button") ?? el;
+    target.addEventListener("pointerenter", () => scramble(el, 450));
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting || e.target.classList.contains("in") || document.body.classList.contains("loading")) continue;
+        e.target.classList.add("in");
+        e.target.querySelectorAll(".scramble").forEach((el, i) => setTimeout(() => scramble(el, 800), i * 90));
+      }
+    },
+    { threshold: 0.15 }
+  );
+  panels.forEach((p) => io.observe(p));
+
+  /* Scroll state */
+  let tops = [];
+  const measure = () => { tops = panels.map((p) => p.offsetTop); };
+  function scrollIndex() {
+    const y = window.scrollY;
+    for (let i = tops.length - 1; i >= 0; i--) {
+      if (y >= tops[i]) {
+        if (i === tops.length - 1) return i;
+        return i + (y - tops[i]) / (tops[i + 1] - tops[i]);
+      }
+    }
+    return 0;
+  }
+
+  const hudSection = document.getElementById("hud-section");
+  const hudDepth = document.getElementById("hud-depth");
+  const progressBar = document.getElementById("progress-bar");
+  const navLinks = [...document.querySelectorAll(".hud nav a")];
+  const aboutPanel = document.getElementById("about");
+  const aboutWords = [...aboutPanel.querySelectorAll(".w")];
+  const NAV_FOR = { about: "#about", services: "#services", project: "#work", contact: "#contact" };
+  let lastIdx = -1;
+  let litCount = -1;
+  let scrollF = 0;
+
+  function onScroll() {
+    scrollF = scrollIndex();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progressBar.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+    const yLevel = Math.round(64 - scrollF * (128 / (SECTIONS.length - 1)));
+    hudDepth.textContent = `Y ${yLevel < 0 ? "-" : ""}${String(Math.abs(yLevel)).padStart(3, "0")}`;
+
+    const idx = Math.round(scrollF);
+    if (idx !== lastIdx) {
+      lastIdx = idx;
+      hudSection.textContent = `${pad(idx)} / ${SECTIONS[idx].label}`;
+      delete hudSection.dataset.text;
+      scramble(hudSection, 500);
+      const active = NAV_FOR[SECTIONS[idx].kind];
+      navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === active));
+      document.documentElement.style.setProperty("--ice", SECTIONS[idx].theme.accent);
+    }
+
+    const r = aboutPanel.getBoundingClientRect();
+    const p = Math.min(Math.max((innerHeight * 0.85 - r.top) / (r.height * 0.7), 0), 1);
+    const count = Math.round(p * aboutWords.length);
+    if (count !== litCount) {
+      litCount = count;
+      aboutWords.forEach((w, i) => w.classList.toggle("lit", i < count));
+    }
+  }
+  measure();
+  onScroll();
+  addEventListener("scroll", onScroll, { passive: true });
+  document.fonts?.ready.then(() => { measure(); onScroll(); });
+
+  /* Loader */
+  const loaderEl = document.getElementById("loader");
+  const loaderPct = document.getElementById("loader-pct");
+  const loaderBar = document.getElementById("loader-bar");
+  const loaderLabel = document.getElementById("loader-label");
+  let loadTarget = 35;
+  let loadShown = 0;
+  let loadFinished = false;
+  function loaderTick() {
+    loadShown += (loadTarget - loadShown) * 0.08 + (loadTarget > loadShown ? 0.4 : 0);
+    if (loadShown > loadTarget) loadShown = loadTarget;
+    const v = Math.floor(loadShown);
+    loaderPct.textContent = String(v).padStart(3, "0");
+    loaderBar.style.width = `${v}%`;
+    if (v >= 100 && !loadFinished) {
+      loadFinished = true;
+      loaderLabel.textContent = "World ready";
+      setTimeout(() => {
+        loaderEl.classList.add("done");
+        document.body.classList.remove("loading");
+        measure();
+        const hero = document.getElementById("hero");
+        hero.classList.add("in");
+        hero.querySelectorAll(".scramble").forEach((el, i) => setTimeout(() => scramble(el, 900), 200 + i * 120));
+        scramble(document.getElementById("logo-text"), 900);
+        panels.forEach((p) => { io.unobserve(p); io.observe(p); });
+      }, 250);
+      return;
+    }
+    requestAnimationFrame(loaderTick);
+  }
+  requestAnimationFrame(loaderTick);
+
+  /* ---------- Voxel grid helpers ---------- */
+  const rnd = (a, b) => (Math.random() < 0.5 ? a : b);
+  function grid() {
+    const m = new Map();
+    const set = (x, y, z, color, glow = false) => m.set(`${x},${y},${z}`, [x, y, z, color, glow]);
+    return { set, cells: () => [...m.values()] };
+  }
+  function gline(G, x0, y0, x1, y1, z, color, glow) {
+    const steps = Math.ceil(Math.hypot(x1 - x0, y1 - y0) * 2);
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      G.set(Math.round(x0 + (x1 - x0) * t), Math.round(y0 + (y1 - y0) * t), z, color, glow);
+    }
+  }
+  function shellBox(G, x0, x1, y0, y1, z0, z1, colorFn) {
+    for (let x = x0; x <= x1; x++)
+      for (let y = y0; y <= y1; y++)
+        for (let z = z0; z <= z1; z++) {
+          const onX = x === x0 || x === x1, onY = y === y0 || y === y1, onZ = z === z0 || z === z1;
+          if (!(onX || onY || onZ)) continue;
+          const [c, g] = colorFn(x, y, z, onX + onY + onZ);
+          G.set(x, y, z, c, g);
+        }
+  }
+
+  /* Six katanas sampled from the Katana Pack cover */
+  const KATANAS = [
+    { blade: "#ff4fd8", edge: "#ffd0f4", guard: "#ff8af0", grip: "#2a1630", wrap: "#ff4fd8", neon: true },
+    { blade: "#0f2a2c", edge: "#3ff0e6", guard: "#1c3a3c", grip: "#13282a", wrap: "#3ff0e6", neon: false },
+    { blade: "#c6ff3a", edge: "#f2ffb0", guard: "#e8ff4a", grip: "#5a9a1a", wrap: "#c6ff3a", neon: true },
+    { blade: "#7fe8ff", edge: "#eaffff", guard: "#3aa0ff", grip: "#3a4a5a", wrap: "#7fe8ff", neon: true },
+    { blade: "#1f3f9a", edge: "#39c8ff", guard: "#1a2a5a", grip: "#141e3a", wrap: "#39c8ff", neon: false },
+    { blade: "#16204a", edge: "#ffb020", guard: "#1e2a55", grip: "#ff6a1a", wrap: "#ffd040", neon: false },
+  ];
+  function katanaCells(k) {
+    const G = grid();
+    for (let x = 1; x <= 2; x++) for (let z = 0; z <= 1; z++) G.set(x, 0, z, k.guard);
+    for (let y = 1; y <= 6; y++)
+      for (let x = 1; x <= 2; x++)
+        for (let z = 0; z <= 1; z++) {
+          const wrap = y % 2 === 0;
+          G.set(x, y, z, wrap ? k.wrap : k.grip, wrap);
+        }
+    for (let x = 0; x <= 3; x++) for (let z = -1; z <= 2; z++) G.set(x, 7, z, k.guard, x === 0 || x === 3);
+    for (let y = 8; y <= 24; y++) {
+      if (y <= 22) {
+        G.set(1, y, 0, k.blade, k.neon);
+        G.set(2, y, 0, k.edge, true);
+      } else G.set(2, y, 0, k.edge, true);
+    }
+    return G.cells();
+  }
+
+  /* ---------- WebGL scene ---------- */
+  try {
+    const THREE = await import("three");
+    const { RoundedBoxGeometry } = await import("three/addons/geometries/RoundedBoxGeometry.js");
+    const { RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js");
+    loadTarget = 65;
+
+    const canvas = document.getElementById("gl");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+
+    const scene = new THREE.Scene();
+    const BASE_BG = new THREE.Color(0x04060a);
+    scene.background = BASE_BG.clone();
+    scene.fog = new THREE.FogExp2(0x04060a, 0.055);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 1.15;
+
+    const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 9);
+
+    const key = new THREE.DirectionalLight(0xffffff, 1.6);
+    key.position.set(4, 6, 5);
+    scene.add(key);
+    const glow = new THREE.PointLight(0x9fd4ff, 22, 0, 2);
+    scene.add(glow);
+
+    function makeFrost() {
+      const S = 512;
+      const c = document.createElement("canvas");
+      c.width = c.height = S;
+      const g = c.getContext("2d");
+      const s = document.createElement("canvas");
+      s.width = s.height = 40;
+      const sg = s.getContext("2d");
+      const id = sg.createImageData(40, 40);
+      for (let i = 0; i < id.data.length; i += 4) {
+        const v = 120 + Math.random() * 135;
+        id.data[i] = id.data[i + 1] = id.data[i + 2] = v;
+        id.data[i + 3] = 255;
+      }
+      sg.putImageData(id, 0, 0);
+      g.imageSmoothingEnabled = true;
+      g.drawImage(s, 0, 0, S, S);
+      const fine = g.getImageData(0, 0, S, S);
+      for (let i = 0; i < fine.data.length; i += 4) {
+        const n = (Math.random() - 0.5) * 46;
+        fine.data[i] += n; fine.data[i + 1] += n; fine.data[i + 2] += n;
+      }
+      g.putImageData(fine, 0, 0);
+      g.lineCap = "round";
+      for (let k = 0; k < 16; k++) {
+        let x = Math.random() * S, y = Math.random() * S, a = Math.random() * Math.PI * 2;
+        g.strokeStyle = `rgba(255,255,255,${0.3 + Math.random() * 0.5})`;
+        g.lineWidth = 0.6 + Math.random() * 1.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        const segs = 6 + ((Math.random() * 10) | 0);
+        for (let j = 0; j < segs; j++) {
+          a += (Math.random() - 0.5) * 1.2;
+          const l = 10 + Math.random() * 34;
+          x += Math.cos(a) * l; y += Math.sin(a) * l;
+          g.lineTo(x, y);
+        }
+        g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return tex;
+    }
+    const frost = makeFrost();
+
+    const iceMat = new THREE.MeshPhysicalMaterial({
+      color: 0xeaf6ff,
+      metalness: 0,
+      roughness: 0.10,
+      roughnessMap: frost,
+      bumpMap: frost,
+      bumpScale: 0.35,
+      transmission: 1,
+      thickness: 1.3,
+      ior: 1.31,
+      attenuationColor: new THREE.Color(0x9ccbef),
+      attenuationDistance: 5.5,
+      clearcoat: 1,
+      clearcoatRoughness: 0.1,
+      specularIntensity: 1,
+    });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.1 });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x9fd4ff, transparent: true, opacity: 0.55 });
+    const ice = (w, h, d) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 6, 0.16), iceMat);
+
+    /* Builds named, independently animatable voxel parts. Cells: [x, y, z, color, glow] */
+    function buildModel(parts, size) {
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      for (const p of parts) for (const c of p.cells) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], c[a]); max[a] = Math.max(max[a], c[a]); }
+      const span = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) + 1;
+      const s = size / span;
+      const ctr = min.map((m, a) => (m + max[a]) / 2);
+      const geo = new THREE.BoxGeometry(s * 0.94, s * 0.94, s * 0.94);
+      const root = new THREE.Group();
+      const named = {};
+      const mtx = new THREE.Matrix4();
+      const col = new THREE.Color();
+      for (const p of parts) {
+        const pv = p.pivot ?? ctr;
+        const g = new THREE.Group();
+        g.position.set((pv[0] - ctr[0]) * s, (pv[1] - ctr[1]) * s, (pv[2] - ctr[2]) * s);
+        g.userData.home = g.position.clone();
+        for (const isGlow of [false, true]) {
+          const list = p.cells.filter((c) => !!c[4] === isGlow);
+          if (!list.length) continue;
+          const mat = isGlow ? new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }) : bodyMat;
+          const mesh = new THREE.InstancedMesh(geo, mat, list.length);
+          list.forEach((c, k) => {
+            mtx.makeTranslation((c[0] - pv[0]) * s, (c[1] - pv[1]) * s, (c[2] - pv[2]) * s);
+            mesh.setMatrixAt(k, mtx);
+            col.set(c[3]);
+            if (!isGlow) col.multiplyScalar(0.82 + Math.random() * 0.18);
+            mesh.setColorAt(k, col);
+          });
+          if (isGlow) g.userData.glow = mat;
+          g.add(mesh);
+        }
+        root.add(g);
+        named[p.name] = g;
+      }
+      return { root, parts: named, s };
+    }
+    const pulse = (g, v) => g.userData.glow?.color.setScalar(v);
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+    /* ---------- 3D models built from each cover ---------- */
+    const MODELS = {
+      avatar() {
+        const G = grid();
+        G.set(-11, 13, 0, "#00112d", false);
+        G.set(-10, 13, 0, "#02122e", false);
+        G.set(-9, 13, 0, "#00122f", false);
+        G.set(-8, 13, 0, "#001330", false);
+        G.set(-7, 13, 0, "#001331", false);
+        G.set(-6, 13, 0, "#001534", false);
+        G.set(-5, 13, 0, "#011536", false);
+        G.set(-4, 13, 0, "#001637", false);
+        G.set(-3, 13, 0, "#01173a", false);
+        G.set(-2, 13, 0, "#01173b", false);
+        G.set(-1, 13, 0, "#01193f", false);
+        G.set(0, 13, 0, "#011a3f", false);
+        G.set(1, 13, 0, "#01173b", false);
+        G.set(2, 13, 0, "#01173c", false);
+        G.set(3, 13, 0, "#011436", false);
+        G.set(4, 13, 0, "#001535", false);
+        G.set(5, 13, 0, "#011434", false);
+        G.set(6, 13, 0, "#001232", false);
+        G.set(7, 13, 0, "#00112f", false);
+        G.set(8, 13, 0, "#01102f", false);
+        G.set(9, 13, 0, "#000f2c", false);
+        G.set(10, 13, 0, "#000c28", false);
+        G.set(-12, 12, 0, "#00122c", false);
+        G.set(-11, 12, 0, "#001330", false);
+        G.set(-10, 12, 0, "#021635", false);
+        G.set(-9, 12, 0, "#001736", false);
+        G.set(-8, 12, 0, "#001837", false);
+        G.set(-7, 12, 0, "#001837", false);
+        G.set(-6, 12, 0, "#00193a", false);
+        G.set(-5, 12, 0, "#011b40", false);
+        G.set(-4, 12, 0, "#021e45", false);
+        G.set(-3, 12, 0, "#011f48", false);
+        G.set(-2, 12, 0, "#00214e", false);
+        G.set(-1, 12, 0, "#002253", false);
+        G.set(0, 12, 0, "#002152", false);
+        G.set(1, 12, 0, "#00224f", false);
+        G.set(2, 12, 0, "#021f4a", false);
+        G.set(3, 12, 0, "#011e44", false);
+        G.set(4, 12, 0, "#011b3f", false);
+        G.set(5, 12, 0, "#001a3c", false);
+        G.set(6, 12, 0, "#001739", false);
+        G.set(7, 12, 0, "#011535", false);
+        G.set(8, 12, 0, "#001435", false);
+        G.set(9, 12, 0, "#001332", false);
+        G.set(10, 12, 0, "#01102f", false);
+        G.set(11, 12, 0, "#000d29", false);
+        G.set(-13, 11, 0, "#011332", false);
+        G.set(-12, 11, 0, "#011331", false);
+        G.set(-11, 11, 0, "#001838", false);
+        G.set(-10, 11, 0, "#001b3d", false);
+        G.set(-9, 11, 0, "#001b44", false);
+        G.set(-8, 11, 0, "#001e46", false);
+        G.set(-7, 11, 0, "#001f45", false);
+        G.set(-6, 11, 0, "#00224a", false);
+        G.set(-5, 11, 0, "#002652", false);
+        G.set(-4, 11, 0, "#00225f", false);
+        G.set(-3, 11, 0, "#a2bdd1", true);
+        G.set(-2, 11, 0, "#22456e", false);
+        G.set(-1, 11, 0, "#66b2f6", true);
+        G.set(0, 11, 0, "#66b1f7", true);
+        G.set(1, 11, 0, "#2b4f82", false);
+        G.set(2, 11, 0, "#bad3e3", true);
+        G.set(3, 11, 0, "#00225c", false);
+        G.set(4, 11, 0, "#022755", false);
+        G.set(5, 11, 0, "#01234b", false);
+        G.set(6, 11, 0, "#001f45", false);
+        G.set(7, 11, 0, "#001b45", false);
+        G.set(8, 11, 0, "#011b47", false);
+        G.set(9, 11, 0, "#001840", false);
+        G.set(10, 11, 0, "#011435", false);
+        G.set(11, 11, 0, "#001130", false);
+        G.set(12, 11, 0, "#000e2b", false);
+        G.set(-13, 10, 0, "#011431", false);
+        G.set(-12, 10, 0, "#001736", false);
+        G.set(-11, 10, 0, "#001a3d", false);
+        G.set(-10, 10, 0, "#001c47", false);
+        G.set(-9, 10, 0, "#0d1f62", false);
+        G.set(-8, 10, 0, "#001644", false);
+        G.set(-7, 10, 0, "#01224c", false);
+        G.set(-6, 10, 0, "#002b5a", false);
+        G.set(-5, 10, 0, "#002d6c", false);
+        G.set(-4, 10, 0, "#72aae6", true);
+        G.set(-3, 10, 0, "#1d7dce", true);
+        G.set(-2, 10, 0, "#071b36", false);
+        G.set(-1, 10, 0, "#3aadf7", true);
+        G.set(0, 10, 0, "#3cadf7", true);
+        G.set(1, 10, 0, "#0b2145", false);
+        G.set(2, 10, 0, "#0e80dd", true);
+        G.set(3, 10, 0, "#7eaee8", true);
+        G.set(4, 10, 0, "#4d749e", false);
+        G.set(5, 10, 0, "#002d5f", false);
+        G.set(6, 10, 0, "#00244f", false);
+        G.set(7, 10, 0, "#01214d", false);
+        G.set(8, 10, 0, "#947abd", true);
+        G.set(9, 10, 0, "#011a4b", false);
+        G.set(10, 10, 0, "#00163c", false);
+        G.set(11, 10, 0, "#001334", false);
+        G.set(12, 10, 0, "#01102e", false);
+        G.set(-13, 9, 0, "#021635", false);
+        G.set(-12, 9, 0, "#001939", false);
+        G.set(-11, 9, 0, "#011e45", false);
+        G.set(-10, 9, 0, "#081e55", false);
+        G.set(-9, 9, 0, "#f694fe", true);
+        G.set(-8, 9, 0, "#002555", false);
+        G.set(-7, 9, 0, "#012a5c", false);
+        G.set(-6, 9, 0, "#0a3976", false);
+        G.set(-5, 9, 0, "#71a0e0", true);
+        G.set(-4, 9, 0, "#096fbe", true);
+        G.set(-3, 9, 0, "#0d86d5", true);
+        G.set(-2, 9, 0, "#072342", false);
+        G.set(-1, 9, 0, "#85defb", true);
+        G.set(0, 9, 0, "#84defc", true);
+        G.set(1, 9, 0, "#07234e", false);
+        G.set(2, 9, 0, "#216ea7", false);
+        G.set(3, 9, 0, "#0569ba", true);
+        G.set(4, 9, 0, "#548acb", true);
+        G.set(5, 9, 0, "#7da2c3", true);
+        G.set(6, 9, 0, "#022a5c", false);
+        G.set(7, 9, 0, "#022556", false);
+        G.set(8, 9, 0, "#c275fe", true);
+        G.set(9, 9, 0, "#0a1c5f", false);
+        G.set(10, 9, 0, "#011a40", false);
+        G.set(11, 9, 0, "#011639", false);
+        G.set(12, 9, 0, "#011130", false);
+        G.set(-13, 8, 0, "#001837", false);
+        G.set(-12, 8, 0, "#001b40", false);
+        G.set(-11, 8, 0, "#012152", false);
+        G.set(-10, 8, 0, "#171e7a", false);
+        G.set(-9, 8, 0, "#a574fa", true);
+        G.set(-8, 8, 0, "#012f67", false);
+        G.set(-7, 8, 0, "#003370", false);
+        G.set(-6, 8, 0, "#5b75ba", true);
+        G.set(-5, 8, 0, "#0f518e", false);
+        G.set(-4, 8, 0, "#0286d5", true);
+        G.set(-3, 8, 0, "#62a5d4", true);
+        G.set(-2, 8, 0, "#072b53", false);
+        G.set(-1, 8, 0, "#376176", false);
+        G.set(0, 8, 0, "#001d36", false);
+        G.set(1, 8, 0, "#0c376d", false);
+        G.set(2, 8, 0, "#72c0fb", true);
+        G.set(3, 8, 0, "#017ed1", true);
+        G.set(4, 8, 0, "#025394", false);
+        G.set(5, 8, 0, "#3c64a4", false);
+        G.set(6, 8, 0, "#003477", false);
+        G.set(7, 8, 0, "#012f68", false);
+        G.set(8, 8, 0, "#4e4fd3", true);
+        G.set(9, 8, 0, "#5c3eac", false);
+        G.set(10, 8, 0, "#021e4d", false);
+        G.set(11, 8, 0, "#001b40", false);
+        G.set(12, 8, 0, "#011436", false);
+        G.set(-13, 7, 0, "#001a3b", false);
+        G.set(-12, 7, 0, "#001d45", false);
+        G.set(-11, 7, 0, "#0a225d", false);
+        G.set(-10, 7, 0, "#6b47bd", true);
+        G.set(-9, 7, 0, "#5956dc", true);
+        G.set(-8, 7, 0, "#003776", false);
+        G.set(-7, 7, 0, "#e69aff", true);
+        G.set(-6, 7, 0, "#233d71", false);
+        G.set(-5, 7, 0, "#014f88", false);
+        G.set(-4, 7, 0, "#039ee4", true);
+        G.set(-3, 7, 0, "#87c2e3", true);
+        G.set(-2, 7, 0, "#072b52", false);
+        G.set(-1, 7, 0, "#328697", false);
+        G.set(0, 7, 0, "#178a99", false);
+        G.set(1, 7, 0, "#0c3666", false);
+        G.set(2, 7, 0, "#99dcff", true);
+        G.set(3, 7, 0, "#028ddd", true);
+        G.set(4, 7, 0, "#025593", false);
+        G.set(5, 7, 0, "#163a6a", false);
+        G.set(6, 7, 0, "#ac58d8", true);
+        G.set(7, 7, 0, "#003475", false);
+        G.set(8, 7, 0, "#1f3b8e", false);
+        G.set(9, 7, 0, "#b66bf6", true);
+        G.set(10, 7, 0, "#062056", false);
+        G.set(11, 7, 0, "#001c44", false);
+        G.set(12, 7, 0, "#011636", false);
+        G.set(-13, 6, 0, "#001c41", false);
+        G.set(-12, 6, 0, "#00214b", false);
+        G.set(-11, 6, 0, "#152774", false);
+        G.set(-10, 6, 0, "#a26bfe", true);
+        G.set(-9, 6, 0, "#213d93", false);
+        G.set(-8, 6, 0, "#25599f", false);
+        G.set(-7, 6, 0, "#353d89", false);
+        G.set(-6, 6, 0, "#092a51", false);
+        G.set(-5, 6, 0, "#004981", false);
+        G.set(-4, 6, 0, "#1a6285", false);
+        G.set(-3, 6, 0, "#081f3c", false);
+        G.set(-2, 6, 0, "#08243f", false);
+        G.set(-1, 6, 0, "#1895a7", false);
+        G.set(0, 6, 0, "#38babc", true);
+        G.set(1, 6, 0, "#052240", false);
+        G.set(2, 6, 0, "#102540", false);
+        G.set(3, 6, 0, "#1e648d", false);
+        G.set(4, 6, 0, "#035d9c", false);
+        G.set(5, 6, 0, "#072951", false);
+        G.set(6, 6, 0, "#36417e", false);
+        G.set(7, 6, 0, "#8061de", true);
+        G.set(8, 6, 0, "#042d61", false);
+        G.set(9, 6, 0, "#a276fa", true);
+        G.set(10, 6, 0, "#10246b", false);
+        G.set(11, 6, 0, "#011f4d", false);
+        G.set(12, 6, 0, "#00193d", false);
+        G.set(-13, 5, 0, "#011e42", false);
+        G.set(-12, 5, 0, "#022351", false);
+        G.set(-11, 5, 0, "#202b8c", false);
+        G.set(-10, 5, 0, "#8572fb", true);
+        G.set(-9, 5, 0, "#092051", false);
+        G.set(-8, 5, 0, "#473594", false);
+        G.set(-7, 5, 0, "#1a3863", false);
+        G.set(-6, 5, 0, "#0a2b4c", false);
+        G.set(-5, 5, 0, "#010f1f", false);
+        G.set(-4, 5, 0, "#08325c", false);
+        G.set(-3, 5, 0, "#021636", false);
+        G.set(-2, 5, 0, "#11273c", false);
+        G.set(-1, 5, 0, "#03707f", false);
+        G.set(0, 5, 0, "#3ba8ab", false);
+        G.set(1, 5, 0, "#19354f", false);
+        G.set(2, 5, 0, "#061f39", false);
+        G.set(3, 5, 0, "#08305a", false);
+        G.set(4, 5, 0, "#051523", false);
+        G.set(5, 5, 0, "#0a213d", false);
+        G.set(6, 5, 0, "#426789", false);
+        G.set(7, 5, 0, "#282169", false);
+        G.set(8, 5, 0, "#002d68", false);
+        G.set(9, 5, 0, "#a1a8f8", true);
+        G.set(10, 5, 0, "#182a7f", false);
+        G.set(11, 5, 0, "#002250", false);
+        G.set(12, 5, 0, "#001b3f", false);
+        G.set(-13, 4, 0, "#012146", false);
+        G.set(-12, 4, 0, "#002657", false);
+        G.set(-11, 4, 0, "#5145c5", true);
+        G.set(-10, 4, 0, "#64b9fd", true);
+        G.set(-9, 4, 0, "#5a47b6", true);
+        G.set(-8, 4, 0, "#162559", false);
+        G.set(-7, 4, 0, "#2668a9", false);
+        G.set(-6, 4, 0, "#052145", false);
+        G.set(-5, 4, 0, "#010002", false);
+        G.set(-4, 4, 0, "#07264d", false);
+        G.set(-3, 4, 0, "#0e4f6e", false);
+        G.set(-2, 4, 0, "#01142f", false);
+        G.set(-1, 4, 0, "#0a2536", false);
+        G.set(0, 4, 0, "#072535", false);
+        G.set(1, 4, 0, "#00071b", false);
+        G.set(2, 4, 0, "#0f4b6a", false);
+        G.set(3, 4, 0, "#051742", false);
+        G.set(4, 4, 0, "#000007", false);
+        G.set(5, 4, 0, "#022059", false);
+        G.set(6, 4, 0, "#1d3957", false);
+        G.set(7, 4, 0, "#0e2452", false);
+        G.set(8, 4, 0, "#464fac", false);
+        G.set(9, 4, 0, "#15b1e7", true);
+        G.set(10, 4, 0, "#3233aa", false);
+        G.set(11, 4, 0, "#002458", false);
+        G.set(12, 4, 0, "#001d44", false);
+        G.set(-13, 3, 0, "#002148", false);
+        G.set(-12, 3, 0, "#002a5e", false);
+        G.set(-11, 3, 0, "#7069e2", true);
+        G.set(-10, 3, 0, "#1dace6", true);
+        G.set(-9, 3, 0, "#a4deff", true);
+        G.set(-8, 3, 0, "#104080", false);
+        G.set(-7, 3, 0, "#00142d", false);
+        G.set(-6, 3, 0, "#010000", false);
+        G.set(-5, 3, 0, "#000d29", false);
+        G.set(-4, 3, 0, "#062c4c", false);
+        G.set(-3, 3, 0, "#0a506c", false);
+        G.set(-2, 3, 0, "#073958", false);
+        G.set(-1, 3, 0, "#001127", false);
+        G.set(0, 3, 0, "#010f26", false);
+        G.set(1, 3, 0, "#063153", false);
+        G.set(2, 3, 0, "#074160", false);
+        G.set(3, 3, 0, "#082245", false);
+        G.set(4, 3, 0, "#0f1240", false);
+        G.set(5, 3, 0, "#00010f", false);
+        G.set(6, 3, 0, "#08152c", false);
+        G.set(7, 3, 0, "#1c579f", false);
+        G.set(8, 3, 0, "#c0f1ff", true);
+        G.set(9, 3, 0, "#002045", false);
+        G.set(10, 3, 0, "#615ad2", true);
+        G.set(11, 3, 0, "#012a62", false);
+        G.set(12, 3, 0, "#011f47", false);
+        G.set(-13, 2, 0, "#01234c", false);
+        G.set(-12, 2, 0, "#012e68", false);
+        G.set(-11, 2, 0, "#1a95ff", true);
+        G.set(-10, 2, 0, "#3b0666", false);
+        G.set(-9, 2, 0, "#92d2ff", true);
+        G.set(-8, 2, 0, "#183c6c", false);
+        G.set(-7, 2, 0, "#041f4a", false);
+        G.set(-6, 2, 0, "#060929", false);
+        G.set(-5, 2, 0, "#091b3f", false);
+        G.set(-4, 2, 0, "#093154", false);
+        G.set(-3, 2, 0, "#053255", false);
+        G.set(-2, 2, 0, "#043155", false);
+        G.set(-1, 2, 0, "#01284b", false);
+        G.set(0, 2, 0, "#004a73", false);
+        G.set(1, 2, 0, "#02365e", false);
+        G.set(2, 2, 0, "#052d51", false);
+        G.set(3, 2, 0, "#111e57", false);
+        G.set(4, 2, 0, "#271659", false);
+        G.set(5, 2, 0, "#020a2a", false);
+        G.set(6, 2, 0, "#032765", false);
+        G.set(7, 2, 0, "#041936", false);
+        G.set(8, 2, 0, "#95d0fd", true);
+        G.set(9, 2, 0, "#2d0e5a", false);
+        G.set(10, 2, 0, "#3096ff", true);
+        G.set(11, 2, 0, "#002e6a", false);
+        G.set(12, 2, 0, "#002046", false);
+        G.set(-13, 1, 0, "#01224b", false);
+        G.set(-12, 1, 0, "#05316d", false);
+        G.set(-11, 1, 0, "#0394c4", true);
+        G.set(-10, 1, 0, "#598ec3", true);
+        G.set(-9, 1, 0, "#3b6ea0", false);
+        G.set(-8, 1, 0, "#0a203f", false);
+        G.set(-7, 1, 0, "#052755", false);
+        G.set(-6, 1, 0, "#1f0d4a", false);
+        G.set(-5, 1, 0, "#0d1547", false);
+        G.set(-4, 1, 0, "#002140", false);
+        G.set(-3, 1, 0, "#00446d", false);
+        G.set(-2, 1, 0, "#d7ffff", true);
+        G.set(-1, 1, 0, "#024070", false);
+        G.set(0, 1, 0, "#dbffff", true);
+        G.set(1, 1, 0, "#90e6e9", true);
+        G.set(2, 1, 0, "#00648f", false);
+        G.set(3, 1, 0, "#001a3d", false);
+        G.set(4, 1, 0, "#030f31", false);
+        G.set(5, 1, 0, "#1c0d47", false);
+        G.set(6, 1, 0, "#030111", false);
+        G.set(7, 1, 0, "#0d1d36", false);
+        G.set(8, 1, 0, "#396697", false);
+        G.set(9, 1, 0, "#2e4667", false);
+        G.set(10, 1, 0, "#00b0f3", true);
+        G.set(11, 1, 0, "#274286", false);
+        G.set(12, 1, 0, "#00204a", false);
+        G.set(-13, 0, 0, "#00234c", false);
+        G.set(-12, 0, 0, "#2a3669", false);
+        G.set(-11, 0, 0, "#0a8fad", false);
+        G.set(-10, 0, 0, "#1f3657", false);
+        G.set(-9, 0, 0, "#1a3657", false);
+        G.set(-8, 0, 0, "#080c17", false);
+        G.set(-7, 0, 0, "#03192f", false);
+        G.set(-6, 0, 0, "#110b3c", false);
+        G.set(-5, 0, 0, "#061640", false);
+        G.set(-4, 0, 0, "#00547b", false);
+        G.set(-3, 0, 0, "#d2ffff", true);
+        G.set(-2, 0, 0, "#27b6c4", true);
+        G.set(-1, 0, 0, "#005887", false);
+        G.set(0, 0, 0, "#c2fffe", true);
+        G.set(1, 0, 0, "#006f96", false);
+        G.set(2, 0, 0, "#d0ffff", true);
+        G.set(3, 0, 0, "#004978", false);
+        G.set(4, 0, 0, "#001432", false);
+        G.set(5, 0, 0, "#0f083c", false);
+        G.set(6, 0, 0, "#000000", false);
+        G.set(7, 0, 0, "#0c1b35", false);
+        G.set(8, 0, 0, "#193352", false);
+        G.set(9, 0, 0, "#111e32", false);
+        G.set(10, 0, 0, "#02b3de", true);
+        G.set(11, 0, 0, "#152048", false);
+        G.set(12, 0, 0, "#01214b", false);
+        G.set(-13, -1, 0, "#002148", false);
+        G.set(-12, -1, 0, "#2c3167", false);
+        G.set(-11, -1, 0, "#0d74a6", false);
+        G.set(-10, -1, 0, "#010818", false);
+        G.set(-9, -1, 0, "#011028", false);
+        G.set(-8, -1, 0, "#01020f", false);
+        G.set(-7, -1, 0, "#053258", false);
+        G.set(-6, -1, 0, "#030827", false);
+        G.set(-5, -1, 0, "#021838", false);
+        G.set(-4, -1, 0, "#c7ffff", true);
+        G.set(-3, -1, 0, "#5dd5d9", true);
+        G.set(-2, -1, 0, "#01486e", false);
+        G.set(-1, -1, 0, "#5dd7de", true);
+        G.set(0, -1, 0, "#0483a3", false);
+        G.set(1, -1, 0, "#01365e", false);
+        G.set(2, -1, 0, "#0089a5", false);
+        G.set(3, -1, 0, "#c6ffff", true);
+        G.set(4, -1, 0, "#011c3d", false);
+        G.set(5, -1, 0, "#020928", false);
+        G.set(6, -1, 0, "#020004", false);
+        G.set(7, -1, 0, "#040a19", false);
+        G.set(8, -1, 0, "#010e25", false);
+        G.set(9, -1, 0, "#020714", false);
+        G.set(10, -1, 0, "#058ed1", true);
+        G.set(11, -1, 0, "#18153a", false);
+        G.set(12, -1, 0, "#012047", false);
+        G.set(-13, -2, 0, "#002148", false);
+        G.set(-12, -2, 0, "#002e64", false);
+        G.set(-11, -2, 0, "#0474ad", false);
+        G.set(-10, -2, 0, "#100d55", false);
+        G.set(-9, -2, 0, "#0e1522", false);
+        G.set(-8, -2, 0, "#05152e", false);
+        G.set(-7, -2, 0, "#068ad2", true);
+        G.set(-6, -2, 0, "#040f28", false);
+        G.set(-5, -2, 0, "#041c3c", false);
+        G.set(-4, -2, 0, "#013658", false);
+        G.set(-3, -2, 0, "#8eeded", true);
+        G.set(-2, -2, 0, "#bafdfb", true);
+        G.set(-1, -2, 0, "#caffff", true);
+        G.set(0, -2, 0, "#00416d", false);
+        G.set(1, -2, 0, "#35acbf", true);
+        G.set(2, -2, 0, "#c7ffff", true);
+        G.set(3, -2, 0, "#002e53", false);
+        G.set(4, -2, 0, "#041d39", false);
+        G.set(5, -2, 0, "#030f29", false);
+        G.set(6, -2, 0, "#083849", false);
+        G.set(7, -2, 0, "#0b0f19", false);
+        G.set(8, -2, 0, "#030505", false);
+        G.set(9, -2, 0, "#010c2c", false);
+        G.set(10, -2, 0, "#0075c8", true);
+        G.set(11, -2, 0, "#234189", false);
+        G.set(12, -2, 0, "#001e44", false);
+        G.set(-13, -3, 0, "#001f44", false);
+        G.set(-12, -3, 0, "#012a58", false);
+        G.set(-11, -3, 0, "#2b5cc4", true);
+        G.set(-10, -3, 0, "#000000", false);
+        G.set(-9, -3, 0, "#03163d", false);
+        G.set(-8, -3, 0, "#2785ce", true);
+        G.set(-7, -3, 0, "#0e1929", false);
+        G.set(-6, -3, 0, "#010008", false);
+        G.set(-5, -3, 0, "#082c46", false);
+        G.set(-4, -3, 0, "#093650", false);
+        G.set(-3, -3, 0, "#012648", false);
+        G.set(-2, -3, 0, "#00466a", false);
+        G.set(-1, -3, 0, "#268da4", false);
+        G.set(0, -3, 0, "#012142", false);
+        G.set(1, -3, 0, "#003c62", false);
+        G.set(2, -3, 0, "#012a4e", false);
+        G.set(3, -3, 0, "#0b3550", false);
+        G.set(4, -3, 0, "#051c36", false);
+        G.set(5, -3, 0, "#040c26", false);
+        G.set(6, -3, 0, "#1478b7", true);
+        G.set(7, -3, 0, "#12385a", false);
+        G.set(8, -3, 0, "#01163d", false);
+        G.set(9, -3, 0, "#04131f", false);
+        G.set(10, -3, 0, "#486acc", true);
+        G.set(11, -3, 0, "#012a59", false);
+        G.set(12, -3, 0, "#011b40", false);
+        G.set(-13, -4, 0, "#001e42", false);
+        G.set(-12, -4, 0, "#012651", false);
+        G.set(-11, -4, 0, "#2f9cca", true);
+        G.set(-10, -4, 0, "#0270da", true);
+        G.set(-9, -4, 0, "#040d20", false);
+        G.set(-8, -4, 0, "#061b41", false);
+        G.set(-7, -4, 0, "#0a2c5b", false);
+        G.set(-6, -4, 0, "#03d6ff", true);
+        G.set(-5, -4, 0, "#02001f", false);
+        G.set(-4, -4, 0, "#093651", false);
+        G.set(-3, -4, 0, "#082c49", false);
+        G.set(-2, -4, 0, "#001a38", false);
+        G.set(-1, -4, 0, "#001836", false);
+        G.set(0, -4, 0, "#001333", false);
+        G.set(1, -4, 0, "#001432", false);
+        G.set(2, -4, 0, "#041f3e", false);
+        G.set(3, -4, 0, "#0b334d", false);
+        G.set(4, -4, 0, "#01001c", false);
+        G.set(5, -4, 0, "#0adffd", true);
+        G.set(6, -4, 0, "#0b3c73", false);
+        G.set(7, -4, 0, "#021c47", false);
+        G.set(8, -4, 0, "#02030f", false);
+        G.set(9, -4, 0, "#058be6", true);
+        G.set(10, -4, 0, "#2673a8", false);
+        G.set(11, -4, 0, "#012650", false);
+        G.set(12, -4, 0, "#021a3e", false);
+        G.set(-13, -5, 0, "#001b3d", false);
+        G.set(-12, -5, 0, "#00234a", false);
+        G.set(-11, -5, 0, "#013568", false);
+        G.set(-10, -5, 0, "#2ca8d0", true);
+        G.set(-9, -5, 0, "#041239", false);
+        G.set(-8, -5, 0, "#030420", false);
+        G.set(-7, -5, 0, "#00031d", false);
+        G.set(-6, -5, 0, "#32a3e6", true);
+        G.set(-5, -5, 0, "#5085a1", false);
+        G.set(-4, -5, 0, "#01c4f3", true);
+        G.set(-3, -5, 0, "#062a48", false);
+        G.set(-2, -5, 0, "#000b25", false);
+        G.set(-1, -5, 0, "#a3c8ce", true);
+        G.set(0, -5, 0, "#a5c8ce", true);
+        G.set(1, -5, 0, "#08112d", false);
+        G.set(2, -5, 0, "#020523", false);
+        G.set(3, -5, 0, "#00c9f9", true);
+        G.set(4, -5, 0, "#277ca5", false);
+        G.set(5, -5, 0, "#48cdff", true);
+        G.set(6, -5, 0, "#011534", false);
+        G.set(7, -5, 0, "#000000", false);
+        G.set(8, -5, 0, "#010005", false);
+        G.set(9, -5, 0, "#22c6fb", true);
+        G.set(10, -5, 0, "#002f61", false);
+        G.set(11, -5, 0, "#012047", false);
+        G.set(12, -5, 0, "#001838", false);
+        G.set(-13, -6, 0, "#001a38", false);
+        G.set(-12, -6, 0, "#001e44", false);
+        G.set(-11, -6, 0, "#002a54", false);
+        G.set(-10, -6, 0, "#00376c", false);
+        G.set(-9, -6, 0, "#006bb1", false);
+        G.set(-8, -6, 0, "#13134f", false);
+        G.set(-7, -6, 0, "#030d63", false);
+        G.set(-6, -6, 0, "#02ffff", true);
+        G.set(-5, -6, 0, "#06dded", true);
+        G.set(-4, -6, 0, "#0f2066", false);
+        G.set(-3, -6, 0, "#617386", false);
+        G.set(-2, -6, 0, "#030e20", false);
+        G.set(-1, -6, 0, "#122840", false);
+        G.set(0, -6, 0, "#132740", false);
+        G.set(1, -6, 0, "#06182e", false);
+        G.set(2, -6, 0, "#0d0f21", false);
+        G.set(3, -6, 0, "#0a2862", false);
+        G.set(4, -6, 0, "#04a3c3", true);
+        G.set(5, -6, 0, "#00ffff", true);
+        G.set(6, -6, 0, "#081d63", false);
+        G.set(7, -6, 0, "#000200", false);
+        G.set(8, -6, 0, "#008acf", true);
+        G.set(9, -6, 0, "#023a6f", false);
+        G.set(10, -6, 0, "#01244b", false);
+        G.set(11, -6, 0, "#011b3f", false);
+        G.set(12, -6, 0, "#001635", false);
+        G.set(-13, -7, 0, "#001837", false);
+        G.set(-12, -7, 0, "#001c40", false);
+        G.set(-11, -7, 0, "#02244a", false);
+        G.set(-10, -7, 0, "#012f5d", false);
+        G.set(-9, -7, 0, "#014a84", false);
+        G.set(-8, -7, 0, "#3fdbfb", true);
+        G.set(-7, -7, 0, "#121848", false);
+        G.set(-6, -7, 0, "#383da8", false);
+        G.set(-5, -7, 0, "#001658", false);
+        G.set(-4, -7, 0, "#06e5f2", true);
+        G.set(-3, -7, 0, "#01103e", false);
+        G.set(-2, -7, 0, "#050d20", false);
+        G.set(-1, -7, 0, "#152f4e", false);
+        G.set(0, -7, 0, "#17304e", false);
+        G.set(1, -7, 0, "#00051c", false);
+        G.set(2, -7, 0, "#001b47", false);
+        G.set(3, -7, 0, "#06daeb", true);
+        G.set(4, -7, 0, "#014277", false);
+        G.set(5, -7, 0, "#3a3e85", false);
+        G.set(6, -7, 0, "#05080a", false);
+        G.set(7, -7, 0, "#7c90f7", true);
+        G.set(8, -7, 0, "#01538f", false);
+        G.set(9, -7, 0, "#012d5b", false);
+        G.set(10, -7, 0, "#002046", false);
+        G.set(11, -7, 0, "#001a3a", false);
+        G.set(12, -7, 0, "#011535", false);
+        G.set(-13, -8, 0, "#001534", false);
+        G.set(-12, -8, 0, "#001938", false);
+        G.set(-11, -8, 0, "#011f44", false);
+        G.set(-10, -8, 0, "#01254e", false);
+        G.set(-9, -8, 0, "#00315d", false);
+        G.set(-8, -8, 0, "#0162a1", false);
+        G.set(-7, -8, 0, "#0ed5ff", true);
+        G.set(-6, -8, 0, "#020c53", false);
+        G.set(-5, -8, 0, "#020f46", false);
+        G.set(-4, -8, 0, "#4765b1", false);
+        G.set(-3, -8, 0, "#01010d", false);
+        G.set(-2, -8, 0, "#010a1b", false);
+        G.set(-1, -8, 0, "#060c21", false);
+        G.set(0, -8, 0, "#070c1e", false);
+        G.set(1, -8, 0, "#02132c", false);
+        G.set(2, -8, 0, "#051228", false);
+        G.set(3, -8, 0, "#4762af", false);
+        G.set(4, -8, 0, "#001554", false);
+        G.set(5, -8, 0, "#040c21", false);
+        G.set(6, -8, 0, "#4779dd", true);
+        G.set(7, -8, 0, "#016bac", false);
+        G.set(8, -8, 0, "#013361", false);
+        G.set(9, -8, 0, "#00234a", false);
+        G.set(10, -8, 0, "#001c3f", false);
+        G.set(11, -8, 0, "#011736", false);
+        G.set(12, -8, 0, "#01122f", false);
+        G.set(-13, -9, 0, "#021331", false);
+        G.set(-12, -9, 0, "#011635", false);
+        G.set(-11, -9, 0, "#011c3f", false);
+        G.set(-10, -9, 0, "#002045", false);
+        G.set(-9, -9, 0, "#02254b", false);
+        G.set(-8, -9, 0, "#023d6d", false);
+        G.set(-7, -9, 0, "#006fae", false);
+        G.set(-6, -9, 0, "#6089e5", true);
+        G.set(-5, -9, 0, "#01031e", false);
+        G.set(-4, -9, 0, "#011441", false);
+        G.set(-3, -9, 0, "#030d21", false);
+        G.set(-2, -9, 0, "#15283b", false);
+        G.set(-1, -9, 0, "#00091f", false);
+        G.set(0, -9, 0, "#00071b", false);
+        G.set(1, -9, 0, "#00020a", false);
+        G.set(2, -9, 0, "#00061e", false);
+        G.set(3, -9, 0, "#00123c", false);
+        G.set(4, -9, 0, "#01030b", false);
+        G.set(5, -9, 0, "#2c1c71", false);
+        G.set(6, -9, 0, "#017ec2", true);
+        G.set(7, -9, 0, "#014173", false);
+        G.set(8, -9, 0, "#01264e", false);
+        G.set(9, -9, 0, "#001e42", false);
+        G.set(10, -9, 0, "#001839", false);
+        G.set(11, -9, 0, "#001432", false);
+        G.set(12, -9, 0, "#01112e", false);
+        G.set(-13, -10, 0, "#00122f", false);
+        G.set(-12, -10, 0, "#001331", false);
+        G.set(-11, -10, 0, "#001838", false);
+        G.set(-10, -10, 0, "#001a3c", false);
+        G.set(-9, -10, 0, "#001e43", false);
+        G.set(-8, -10, 0, "#01254c", false);
+        G.set(-7, -10, 0, "#00315e", false);
+        G.set(-6, -10, 0, "#015d99", false);
+        G.set(-5, -10, 0, "#00aae8", true);
+        G.set(-4, -10, 0, "#000226", false);
+        G.set(-3, -10, 0, "#0b2243", false);
+        G.set(-2, -10, 0, "#011032", false);
+        G.set(-1, -10, 0, "#000019", false);
+        G.set(0, -10, 0, "#00021a", false);
+        G.set(1, -10, 0, "#010a29", false);
+        G.set(2, -10, 0, "#041232", false);
+        G.set(3, -10, 0, "#010129", false);
+        G.set(4, -10, 0, "#00d2ff", true);
+        G.set(5, -10, 0, "#016ba9", false);
+        G.set(6, -10, 0, "#013562", false);
+        G.set(7, -10, 0, "#01284e", false);
+        G.set(8, -10, 0, "#011e43", false);
+        G.set(9, -10, 0, "#001a3a", false);
+        G.set(10, -10, 0, "#001535", false);
+        G.set(11, -10, 0, "#01122f", false);
+        G.set(12, -10, 0, "#000f2c", false);
+        G.set(-12, -11, 0, "#01122f", false);
+        G.set(-11, -11, 0, "#011534", false);
+        G.set(-10, -11, 0, "#001838", false);
+        G.set(-9, -11, 0, "#001a3c", false);
+        G.set(-8, -11, 0, "#001e43", false);
+        G.set(-7, -11, 0, "#012348", false);
+        G.set(-6, -11, 0, "#01315b", false);
+        G.set(-5, -11, 0, "#014479", false);
+        G.set(-4, -11, 0, "#017dbe", true);
+        G.set(-3, -11, 0, "#074477", false);
+        G.set(-2, -11, 0, "#040d2f", false);
+        G.set(-1, -11, 0, "#00041e", false);
+        G.set(0, -11, 0, "#00041f", false);
+        G.set(1, -11, 0, "#000014", false);
+        G.set(2, -11, 0, "#041a42", false);
+        G.set(3, -11, 0, "#007cbc", true);
+        G.set(4, -11, 0, "#024d85", false);
+        G.set(5, -11, 0, "#013461", false);
+        G.set(6, -11, 0, "#00244a", false);
+        G.set(7, -11, 0, "#011f44", false);
+        G.set(8, -11, 0, "#001a3b", false);
+        G.set(9, -11, 0, "#011737", false);
+        G.set(10, -11, 0, "#011432", false);
+        G.set(11, -11, 0, "#000f2d", false);
+        G.set(12, -11, 0, "#020613", false);
+        G.set(-11, -12, 0, "#001232", false);
+        G.set(-10, -12, 0, "#011432", false);
+        G.set(-9, -12, 0, "#001635", false);
+        G.set(-8, -12, 0, "#001939", false);
+        G.set(-7, -12, 0, "#001b3e", false);
+        G.set(-6, -12, 0, "#002043", false);
+        G.set(-5, -12, 0, "#00264d", false);
+        G.set(-4, -12, 0, "#00315c", false);
+        G.set(-3, -12, 0, "#003c6d", false);
+        G.set(-2, -12, 0, "#014478", false);
+        G.set(-1, -12, 0, "#014e88", false);
+        G.set(0, -12, 0, "#024e89", false);
+        G.set(1, -12, 0, "#014980", false);
+        G.set(2, -12, 0, "#004376", false);
+        G.set(3, -12, 0, "#01335f", false);
+        G.set(4, -12, 0, "#012850", false);
+        G.set(5, -12, 0, "#002247", false);
+        G.set(6, -12, 0, "#001d42", false);
+        G.set(7, -12, 0, "#001a3d", false);
+        G.set(8, -12, 0, "#001736", false);
+        G.set(9, -12, 0, "#001433", false);
+        G.set(10, -12, 0, "#01102d", false);
+        G.set(11, -12, 0, "#010614", false);
+        const m = buildModel([{ name: "gem", cells: G.cells() }], 1.35);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.015, 8, 128), lineMat);
+        ring.rotation.x = Math.PI / 2.4;
+        m.root.add(ring);
+        return {
+          ice: [2.55, 2.55, 2.55], root: m.root,
+          update(t) {
+            m.parts.gem.rotation.y = t * 0.45;
+            m.parts.gem.position.y = Math.sin(t * 1.2) * 0.05;
+            ring.rotation.z = t * 0.25;
+            pulse(m.parts.gem, 0.75 + 0.25 * Math.sin(t * 2));
+          },
+        };
+      },
+
+      katanas() {
+        const R = 6.5;
+        const parts = KATANAS.map((k, i) => {
+          const a = (i / KATANAS.length) * Math.PI * 2;
+          const cx = Math.round(Math.cos(a) * R), cz = Math.round(Math.sin(a) * R);
+          const cells = katanaCells(k).map(([x, y, z, c, gl]) => [x - 1 + cx, y, z + cz, c, gl]);
+          return { name: `k${i}`, cells, pivot: [cx + 0.5, 12, cz], a };
+        });
+        const m = buildModel(parts, 2.0);
+        parts.forEach((p) => { m.parts[p.name].rotation.y = -p.a + Math.PI / 2; });
+        return {
+          ice: [2.3, 2.7, 2.3], root: m.root,
+          update(t) {
+            m.root.rotation.y = t * 0.45;
+            parts.forEach((p, i) => {
+              const g = m.parts[p.name];
+              g.position.y = g.userData.home.y + Math.sin(t * 1.6 + i) * 0.06;
+              g.rotation.z = Math.sin(t * 1.2 + i) * 0.06;
+              pulse(g, 0.65 + 0.35 * Math.sin(t * 3 + i * 1.3));
+            });
+          },
+        };
+      },
+
+      grass() {
+        const blk = grid(), tree = grid(), flw = grid();
+        shellBox(blk, 0, 5, 0, 5, 0, 5, (x, y, z) => {
+          if (y === 5) return [rnd("#7ba05b", "#8fc26a"), false];
+          const side = x === 0 || x === 5 || z === 0 || z === 5;
+          if (y === 4 && side && Math.random() < 0.6) return ["#6f9a4f", false];
+          return [rnd("#6b4a2a", "#5a3e22"), false];
+        });
+        for (let y = 6; y <= 9; y++) tree.set(2, y, 2, "#5a3a1a");
+        for (let x = 0; x <= 4; x++)
+          for (let y = 9; y <= 12; y++)
+            for (let z = 0; z <= 4; z++) {
+              const dx = x - 2, dy = y - 10.5, dz = z - 2;
+              if (dx * dx + dy * dy * 1.3 + dz * dz > 5.2) continue;
+              const fruit = Math.random() < 0.1;
+              tree.set(x, y, z, fruit ? "#e8ff6a" : rnd("#4f8a3a", "#6aa84a"), fruit);
+            }
+        flw.set(0, 6, 4, "#ffe94a", true);
+        flw.set(5, 6, 1, "#ff6ad5", true);
+        flw.set(4, 6, 5, "#ffffff", true);
+        flw.set(1, 6, 0, "#9fd4ff", true);
+        const m = buildModel([
+          { name: "blk", cells: blk.cells() },
+          { name: "tree", cells: tree.cells(), pivot: [2, 6, 2] },
+          { name: "flw", cells: flw.cells() },
+        ], 1.7);
+        return {
+          ice: [2.2, 2.6, 2.2], root: m.root,
+          update(t) {
+            const tr = m.parts.tree;
+            tr.rotation.z = Math.sin(t * 1.1) * 0.08;
+            tr.rotation.x = Math.cos(t * 0.8) * 0.05;
+            tr.scale.setScalar(1 + Math.sin(t * 0.9) * 0.025);
+            pulse(tr, 0.55 + 0.45 * Math.sin(t * 2));
+            pulse(m.parts.flw, 0.55 + 0.45 * Math.sin(t * 2.6 + 1));
+            m.root.rotation.y = t * 0.25;
+          },
+        };
+      },
+
+      sword() {
+        const S = grid();
+        const P = { L: "#c8fbff", M: "#4fd6e6", D: "#2a8fb0", O: "#173f6e" };
+        for (let y = 4; y <= 15; y++)
+          for (let c = -2; c <= 2; c++) {
+            const x = y + c;
+            if (x < 0 || x > 15 || x + y > 30) continue;
+            S.set(x, y, 0, c === 0 ? P.L : c === 1 ? P.M : c === -1 ? P.D : P.O, c === 0);
+          }
+        for (let x = 1; x <= 7; x++) {
+          S.set(x, 8 - x, 0, "#1f6f7a");
+          S.set(x, 9 - x, 0, x % 2 ? "#2aa3b3" : "#1f6f7a");
+        }
+        for (let y = 1; y <= 3; y++) { S.set(y, y, 0, "#5a3a1a"); S.set(y + 1, y, 0, "#3a2410"); }
+        S.set(0, 0, 0, "#2aa3b3"); S.set(1, 0, 0, "#2aa3b3"); S.set(0, 1, 0, "#2aa3b3");
+        const HEART = ["01010", "11111", "11111", "01110", "00100"];
+        const hearts = [0, 1, 2].map((i) => {
+          const H = grid();
+          HEART.forEach((row, ry) => [...row].forEach((v, rx) => {
+            if (v === "1") H.set(6 + rx, 10 - ry, 2, rx === 1 && ry === 1 ? "#ff9aa6" : "#ff2a3a", true);
+          }));
+          return { name: `h${i}`, cells: H.cells(), pivot: [8, 8, 2] };
+        });
+        const m = buildModel([{ name: "sword", cells: S.cells() }, ...hearts], 1.5);
+        return {
+          ice: [2.2, 2.2, 1.9], root: m.root,
+          update(t) {
+            const sw = m.parts.sword;
+            const ph = (t % 5) / 5;
+            sw.rotation.z = Math.sin(t * 1.1) * 0.2;
+            sw.rotation.y = ph < 0.1 ? (ph / 0.1) * Math.PI * 2 : 0;
+            pulse(sw, 0.7 + 0.3 * Math.sin(t * 2.4));
+            hearts.forEach((h, i) => {
+              const g = m.parts[h.name];
+              const a = t * 0.9 + i * 2.094;
+              g.position.set(Math.cos(a) * 0.72, Math.sin(t * 1.5 + i) * 0.22, Math.sin(a) * 0.5);
+              g.rotation.y = -a + Math.PI / 2;
+              g.scale.setScalar(0.8 + 0.3 * Math.pow(Math.max(0, Math.sin(t * 5 + i)), 6));
+            });
+          },
+        };
+      },
+
+      knight() {
+        const ped = grid(), body = grid(), head = grid(), cape = grid();
+        const RED = "#ff2a2a";
+        for (let L = 0; L < 3; L++) {
+          const w = 6 - 2 * L, d = 4 - L;
+          for (let x = -w; x <= w; x++)
+            for (let z = -d; z <= d; z++) {
+              const lit = z === d && Math.abs(x + L) % 2 === 0;
+              ped.set(x, L, z, lit ? RED : rnd("#3a3a44", "#4a4a55"), lit);
+            }
+        }
+        for (const lx of [-2, -1, 1, 2])
+          for (let y = 3; y <= 7; y++)
+            for (let z = 0; z <= 1; z++) {
+              const lit = y === 5 && z === 1;
+              body.set(lx, y, z, lit ? RED : "#2a2a33", lit);
+            }
+        for (let x = -3; x <= 3; x++)
+          for (let y = 8; y <= 13; y++)
+            for (let z = -1; z <= 1; z++) {
+              const lit = z === 1 && x === 0 && y <= 12;
+              body.set(x, y, z, lit ? RED : y === 8 ? "#1d1d24" : "#30303a", lit);
+            }
+        for (let x = -3; x <= 3; x++)
+          for (let y = 10; y <= 11; y++) {
+            const lit = (y === 10 && Math.abs(x) === 1) || (y === 11 && x === 0);
+            body.set(x, y, 2, lit ? "#ff3a3a" : "#3a3a46", lit);
+          }
+        for (const sx of [-1, 1])
+          for (let k = 4; k <= 5; k++)
+            for (let y = 12; y <= 13; y++)
+              for (let z = -1; z <= 1; z++) {
+                const lit = y === 12 && z === 1;
+                body.set(sx * k, y, z, lit ? RED : "#3a3a46", lit);
+              }
+        for (let x = -2; x <= 2; x++)
+          for (let y = 14; y <= 18; y++)
+            for (let z = -2; z <= 2; z++) head.set(x, y, z, y === 16 && z === 2 ? "#111116" : "#24242c");
+        head.set(-1, 16, 3, "#ff3030", true);
+        head.set(1, 16, 3, "#ff3030", true);
+        for (let y = 19; y <= 21; y++) head.set(0, y, 0, RED, true);
+        head.set(-2, 19, 0, "#24242c");
+        head.set(2, 19, 0, "#24242c");
+        for (let y = 3; y <= 13; y++) {
+          const hw = 3 + Math.round((13 - y) * 0.35);
+          for (let x = -hw; x <= hw; x++) {
+            const lit = Math.abs(x) === hw || y === 3;
+            cape.set(x, y, -2, lit ? "#ff2020" : "#1a0d10", lit);
+          }
+        }
+        const m = buildModel([
+          { name: "ped", cells: ped.cells() },
+          { name: "body", cells: body.cells(), pivot: [0, 3, 0] },
+          { name: "head", cells: head.cells(), pivot: [0, 14, 0] },
+          { name: "cape", cells: cape.cells(), pivot: [0, 13, -2] },
+        ], 2.1);
+        return {
+          ice: [2.4, 2.6, 2.1], root: m.root,
+          update(t) {
+            const b = m.parts;
+            const breath = Math.sin(t * 1.6);
+            b.body.scale.y = 1 + breath * 0.02;
+            b.head.position.y = b.head.userData.home.y + breath * 0.012;
+            b.head.rotation.y = Math.sin(t * 0.5) * 0.3;
+            b.cape.rotation.x = -0.1 - Math.sin(t * 1.3) * 0.09;
+            pulse(b.head, 0.55 + 0.45 * Math.abs(Math.sin(t * 2.2)));
+            pulse(b.body, 0.7 + 0.3 * breath);
+            pulse(b.cape, 0.65 + 0.35 * Math.sin(t * 1.3 + 1));
+            pulse(b.ped, 0.5 + 0.5 * Math.sin(t * 0.9));
+          },
+        };
+      },
+
+      chest() {
+        const base = grid(), lid = grid(), gem = grid(), emerald = grid(), ingot = grid();
+        const wood = () => rnd("#8a5a2a", "#7a4e24");
+        shellBox(base, 0, 8, 0, 5, 0, 7, (x, y, z, edges) => {
+          const inside = y === 5 && x > 0 && x < 8 && z > 0 && z < 7;
+          if (inside) return ["#ffcc4d", true];
+          return [edges >= 2 ? "#4a2e14" : wood(), false];
+        });
+        base.set(4, 5, 8, "#ffcc33", true);
+        shellBox(lid, 0, 8, 6, 8, 0, 7, (x, y, z, edges) => [edges >= 2 ? "#4a2e14" : wood(), false]);
+        lid.set(4, 6, 8, "#ffcc33", true);
+        lid.set(4, 7, 8, "#ffcc33", true);
+        for (const [dx, dy, dz] of [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]])
+          gem.set(2 + dx, 3 + dy, 4 + dz, dy === 1 ? "#d8fbff" : "#6fe8ff", true);
+        for (let x = 4; x <= 5; x++) for (let y = 2; y <= 4; y++) emerald.set(x, y, 4, y === 4 ? "#b0ffc8" : "#3aff7a", true);
+        for (let x = 5; x <= 7; x++) for (let z = 3; z <= 4; z++) ingot.set(x, 3, z, x === 5 ? "#fff0a0" : "#ffcc33", true);
+        const items = [
+          { name: "gem", cells: gem.cells(), pivot: [2, 3, 4] },
+          { name: "emerald", cells: emerald.cells(), pivot: [4.5, 3, 4] },
+          { name: "ingot", cells: ingot.cells(), pivot: [6, 3, 3.5] },
+        ];
+        const m = buildModel([
+          { name: "base", cells: base.cells() },
+          { name: "lid", cells: lid.cells(), pivot: [4, 6, 0] },
+          ...items,
+        ], 1.15);
+        m.root.position.y = -0.3;
+        return {
+          ice: [2.4, 2.8, 2.2], root: m.root,
+          update(t) {
+            const open = clamp01(Math.sin(t * 0.7) * 1.6);
+            m.parts.lid.rotation.x = -open * 1.25;
+            items.forEach((it, i) => {
+              const g = m.parts[it.name];
+              g.visible = open > 0.05;
+              g.position.y = g.userData.home.y + open * (0.55 + 0.15 * i) + Math.sin(t * 2 + i) * 0.03 * open;
+              g.rotation.y = t * (1.5 + i * 0.3);
+              pulse(g, 0.8 + 0.2 * Math.sin(t * 4 + i));
+            });
+            pulse(m.parts.base, 0.35 + 0.65 * open);
+          },
+        };
+      },
+
+      bot() {
+        const av = grid(), eyes = grid(), dot = grid(), card = grid();
+        const lines = [grid(), grid(), grid()];
+        for (let x = -6; x <= 6; x++)
+          for (let y = -6; y <= 6; y++)
+            if (x * x + y * y <= 38) for (let z = 0; z <= 1; z++) av.set(x, y, z, "#ed4245");
+        for (let x = -3; x <= 3; x++)
+          for (let y = -2; y <= 2; y++)
+            if (!(Math.abs(x) === 3 && Math.abs(y) === 2)) av.set(x, y, 2, "#f2f3f5");
+        for (const y of [0, 1]) { av.set(-4, y, 2, "#f2f3f5"); av.set(4, y, 2, "#f2f3f5"); }
+        for (const [x, y] of [[-2, 0], [-2, 1], [2, 0], [2, 1]]) eyes.set(x, y, 3, "#2b2d31");
+        for (const [x, y] of [[4, -5], [5, -5], [4, -4], [5, -4]]) dot.set(x, y, 2, "#23a55a", true);
+        for (let x = -7; x <= 8; x++)
+          for (let y = -15; y <= -9; y++) card.set(x, y, 0, x === -7 ? "#00c8d8" : "#2b2d31", x === -7);
+        const lineDefs = [[-5, 0, -10, "#ffffff"], [-5, 6, -12, "#b5bac1"], [-5, 3, -14, "#b5bac1"]];
+        lineDefs.forEach(([x0, x1, y, c], i) => { for (let x = x0; x <= x1; x++) lines[i].set(x, y, 1, c, true); });
+        const m = buildModel([
+          { name: "av", cells: av.cells(), pivot: [0, 0, 0] },
+          { name: "eyes", cells: eyes.cells(), pivot: [0, 0.5, 3] },
+          { name: "dot", cells: dot.cells(), pivot: [4.5, -4.5, 2] },
+          { name: "card", cells: card.cells(), pivot: [0, -12, 0] },
+          ...lines.map((L, i) => ({ name: `l${i}`, cells: L.cells(), pivot: [-5.5, lineDefs[i][2], 1] })),
+        ], 1.9);
+        const P = m.parts;
+        m.root.updateMatrixWorld(true);
+        P.av.attach(P.eyes);
+        P.av.attach(P.dot);
+        [0, 1, 2].forEach((i) => P.card.attach(P[`l${i}`]));
+        return {
+          ice: [2.2, 2.5, 2.0], root: m.root,
+          update(t) {
+            P.av.position.y = P.av.userData.home.y + Math.sin(t * 1.4) * 0.05;
+            P.av.rotation.y = Math.sin(t * 0.7) * 0.3;
+            P.eyes.scale.y = t % 3.2 < 0.14 ? 0.15 : 1;
+            pulse(P.dot, 0.6 + 0.4 * Math.sin(t * 3));
+            P.card.position.y = P.card.userData.home.y + Math.sin(t * 1.1 + 1) * 0.035;
+            P.card.rotation.y = Math.sin(t * 0.6 + 2) * 0.15;
+            pulse(P.card, 0.75 + 0.25 * Math.sin(t * 2));
+            const ph = (t * 0.5) % 1.6;
+            [0, 1, 2].forEach((i) => { P[`l${i}`].scale.x = Math.max(0.001, clamp01(ph * 3 - i)); });
+          },
+        };
+      },
+
+      envelope() {
+        const G = grid();
+        for (let x = 0; x <= 12; x++) { G.set(x, 0, 0, "#cfe6ff"); G.set(x, 8, 0, "#cfe6ff"); }
+        for (let y = 0; y <= 8; y++) { G.set(0, y, 0, "#cfe6ff"); G.set(12, y, 0, "#cfe6ff"); }
+        gline(G, 0, 8, 6, 3, 0, "#9fd4ff", true);
+        gline(G, 12, 8, 6, 3, 0, "#9fd4ff", true);
+        const m = buildModel([{ name: "env", cells: G.cells() }], 1.3);
+        return {
+          ice: [1.9, 1.9, 1.9], root: m.root,
+          update(t) {
+            m.parts.env.rotation.y = Math.sin(t * 0.8) * 0.4;
+            m.parts.env.position.y = Math.sin(t * 1.3) * 0.05;
+            pulse(m.parts.env, 0.7 + 0.3 * Math.sin(t * 2));
+          },
+        };
+      },
+    };
+
+    function floatingField(geo, count, { rMin, rMax, zOff, height, stretch = 1 }) {
+      const mesh = new THREE.InstancedMesh(geo, iceMat, count);
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), sc = new THREE.Vector3();
+      for (let k = 0; k < count; k++) {
+        const a = (k / count) * Math.PI * 2 + Math.random() * 0.3;
+        const r = rMin + Math.random() * (rMax - rMin);
+        p.set(Math.cos(a) * r, (Math.random() - 0.5) * height, zOff - Math.random() * 3.5);
+        e.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+        q.setFromEuler(e);
+        const z = 0.5 + Math.random() * 1.2;
+        sc.set(z * 0.7, z * 0.7 * stretch, z * 0.7);
+        m.compose(p, q, sc);
+        mesh.setMatrixAt(k, m);
+      }
+      return mesh;
+    }
+
+    /* ---------- Themed particles (GPU-animated) ---------- */
+    const MODE = { snow: 0, embers: 1, orbit: 2, fireflies: 3, sparkle: 4, bubbles: 5 };
+    const particleVert = `
+      uniform float uTime; uniform float uMode; uniform float uPixel;
+      attribute vec3 aColor; attribute float aSeed; attribute float aSize;
+      varying vec3 vColor; varying float vAlpha;
+      void main() {
+        vec3 p = position;
+        float t = uTime;
+        float s = aSeed * 6.2831;
+        float size = aSize;
+        vAlpha = 1.0;
+        if (uMode < 0.5) {
+          p.y = mod(p.y - t * (0.15 + aSeed * 0.25) + 4.5, 9.0) - 4.5;
+          p.x += sin(t * 0.6 + s) * 0.25;
+          vAlpha = 0.75;
+        } else if (uMode < 1.5) {
+          float life = fract(t * (0.07 + aSeed * 0.1) + aSeed);
+          p.y = -4.5 + life * 9.0;
+          p.x += sin(t * 1.7 + s * 3.0) * 0.4 * life;
+          vAlpha = smoothstep(0.0, 0.15, life) * (1.0 - smoothstep(0.55, 1.0, life)) * (0.6 + 0.4 * sin(t * 12.0 + s * 5.0));
+        } else if (uMode < 2.5) {
+          float r = length(p.xz) * 0.55 + 1.8;
+          float dir = mod(floor(aSeed * 10.0), 2.0) * 2.0 - 1.0;
+          float a = atan(p.z, p.x) + t * (0.2 + aSeed * 0.45) * dir;
+          p.x = cos(a) * r;
+          p.z = sin(a) * r * 0.6 - 1.0;
+          p.y += sin(t * 0.9 + s) * 0.5;
+          vAlpha = 0.45 + 0.55 * sin(t * 4.0 + s * 2.0);
+        } else if (uMode < 3.5) {
+          p += vec3(sin(t * 0.5 + s), sin(t * 0.37 + s * 1.7), cos(t * 0.43 + s)) * 0.7;
+          vAlpha = pow(0.5 + 0.5 * sin(t * (1.2 + aSeed) + s), 3.0);
+          size *= 1.4;
+        } else if (uMode < 4.5) {
+          p.y = mod(p.y + t * (0.1 + aSeed * 0.15) + 4.5, 9.0) - 4.5;
+          vAlpha = pow(max(sin(t * (2.0 + aSeed * 3.0) + s), 0.0), 4.0);
+          size *= 1.5;
+        } else {
+          p.y = mod(p.y + t * (0.12 + aSeed * 0.2) + 4.5, 9.0) - 4.5;
+          p.x += sin(t * 0.8 + s) * 0.35;
+          vAlpha = 0.55;
+          size *= 2.2;
+        }
+        vColor = aColor;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = size * 34.0 * uPixel / -mv.z;
+      }`;
+    const particleFrag = `
+      uniform float uOpacity; uniform float uMode;
+      varying vec3 vColor; varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        float a = smoothstep(0.5, 0.0, d);
+        a *= a;
+        if (uMode > 4.5) a = smoothstep(0.5, 0.42, d) * smoothstep(0.26, 0.36, d) + a * 0.25;
+        gl_FragColor = vec4(vColor * 1.3, a * vAlpha * uOpacity);
+        #include <colorspace_fragment>
+      }`;
+    function makeParticles(theme, count) {
+      const pos = new Float32Array(count * 3), col = new Float32Array(count * 3), seed = new Float32Array(count), size = new Float32Array(count);
+      const c = new THREE.Color();
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 16;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        pos[i * 3 + 2] = -5 + Math.random() * 8;
+        c.set(theme.particles[i % theme.particles.length]);
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+        seed[i] = Math.random();
+        size[i] = 0.5 + Math.random() * 1.1;
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+      geo.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+      geo.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+      const mat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uMode: { value: MODE[theme.mode] ?? 0 },
+          uPixel: { value: renderer.getPixelRatio() },
+          uOpacity: { value: 1 },
+        },
+        vertexShader: particleVert,
+        fragmentShader: particleFrag,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      const pts = new THREE.Points(geo, mat);
+      pts.frustumCulled = false;
+      return pts;
+    }
+
+    const SPACING = 9;
+    const MODEL_FOR = { hero: "avatar", contact: "envelope" };
+    const groups = SECTIONS.map((s, i) => {
+      const g = new THREE.Group();
+      const data = { block: null, model: null, extra: null };
+      const modelName = s.kind === "project" ? s.p.model : MODEL_FOR[s.kind];
+      if (modelName && MODELS[modelName]) {
+        data.model = MODELS[modelName]();
+        data.block = ice(...data.model.ice);
+        data.block.add(data.model.root);
+        g.add(data.block);
+      } else if (s.kind === "about") {
+        data.extra = floatingField(new THREE.OctahedronGeometry(0.34, 0), 34, { rMin: 3.6, rMax: 5.8, zOff: -2.5, height: 3.4, stretch: 2.2 });
+      } else if (s.kind === "services") {
+        data.extra = floatingField(new RoundedBoxGeometry(0.55, 0.55, 0.55, 3, 0.06), 20, { rMin: 3.5, rMax: 7, zOff: -3.5, height: 5 });
+      }
+      if (data.extra) g.add(data.extra);
+      const particles = makeParticles(s.theme, s.kind === "project" ? 340 : 240);
+      particles.position.y = -i * SPACING;
+      scene.add(particles);
+      g.userData = { ...data, particles, base: { x: 0, y: 0 } };
+      scene.add(g);
+      return g;
+    });
+    const themeColors = SECTIONS.map((s) => new THREE.Color(s.theme.accent));
+
+    function layout() {
+      const w = innerWidth, h = innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      const visH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+      const visW = visH * camera.aspect;
+      const mobile = w < 768;
+      groups.forEach((g, i) => {
+        const s = SECTIONS[i];
+        let x = 0, y = 0, scale = 1;
+        if (s.kind === "project") {
+          if (mobile) { y = visH * 0.24; scale = Math.min(0.66, visW / 3.8); }
+          else x = (s.side === "left" ? 1 : -1) * visW * 0.22;
+        } else if (s.kind === "hero") {
+          scale = mobile ? Math.min(0.72, visW / 4.2) : 0.85;
+          x = visW * 0.18; // move ice cube right so DEV_JHNSLCC text is fully visible
+          y = mobile ? visH * 0.06 : -visH * 0.02;
+        } else if (s.kind === "contact") {
+          x = mobile ? 0 : visW * 0.27;
+          y = visH * (mobile ? 0.3 : 0.12);
+          scale = mobile ? 0.6 : 1;
+        }
+        g.userData.base = { x, y };
+        g.userData.side = s.kind === "project" && !mobile ? (s.side === "left" ? -1 : 1) : 0;
+        g.position.x = x;
+        g.scale.setScalar(scale);
+      });
+      measure();
+      onScroll();
+    }
+    layout();
+    addEventListener("resize", layout);
+
+    let mx = 0, my = 0, tmx = 0, tmy = 0;
+    addEventListener("pointermove", (e) => {
+      tmx = (e.clientX / innerWidth) * 2 - 1;
+      tmy = (e.clientY / innerHeight) * 2 - 1;
+    }, { passive: true });
+
+    renderer.compile(scene, camera);
+    loadTarget = 100;
+
+    const clock = new THREE.Clock();
+    let t = 0;
+    let camY = 0;
+    const motion = reduceMotion ? 0.2 : 1;
+    const accent = new THREE.Color();
+    const bg = new THREE.Color();
+
+    renderer.setAnimationLoop(() => {
+      const dt = Math.min(clock.getDelta(), 0.05);
+      t += dt * motion;
+      const k = 1 - Math.exp(-dt * 5);
+      mx += (tmx - mx) * k;
+      my += (tmy - my) * k;
+
+      const targetY = -scrollF * SPACING;
+      const vel = targetY - camY;
+      camY += vel * (reduceMotion ? 1 : k);
+
+      camera.position.set(mx * 0.45, camY - my * 0.3, 9);
+      camera.lookAt(mx * 0.1, camY, 0);
+
+      const f = Math.min(SECTIONS.length - 1, Math.max(0, -camY / SPACING));
+      const i0 = Math.floor(f), i1 = Math.min(i0 + 1, SECTIONS.length - 1);
+      accent.copy(themeColors[i0]).lerp(themeColors[i1], f - i0);
+      glow.color.copy(accent);
+      glow.position.set(camera.position.x + 1.5, camY + 1.5, 4);
+      bg.copy(BASE_BG).lerp(accent, 0.05);
+      scene.background.copy(bg);
+      scene.fog.color.copy(bg);
+
+      groups.forEach((g, i) => {
+        const u = g.userData;
+        const pts = u.particles;
+        const dist = Math.abs(-i * SPACING - camY);
+        pts.visible = dist < SPACING;
+        if (pts.visible) {
+          pts.material.uniforms.uTime.value = t;
+          pts.material.uniforms.uOpacity.value = 1 - THREE.MathUtils.smoothstep(dist, SPACING * 0.35, SPACING);
+        }
+        g.position.y = -i * SPACING + u.base.y + Math.sin(t * 0.8 + i) * 0.08;
+        g.visible = Math.abs(g.position.y - camY) < SPACING * 1.05;
+        if (!g.visible) return;
+        if (u.block) {
+          u.block.rotation.y = u.side * 0.25 + Math.sin(t * 0.35 + i) * 0.5 + mx * 0.5;
+          u.block.rotation.x = 0.12 + Math.sin(t * 0.3 + i) * 0.1 + my * 0.3;
+          u.block.rotation.z = THREE.MathUtils.clamp(vel * 0.04, -0.4, 0.4);
+          u.model.update(t);
+        }
+        if (u.extra) {
+          u.extra.rotation.y = t * 0.06 + mx * 0.2;
+          u.extra.rotation.x = my * 0.1;
+        }
+      });
+
+      renderer.render(scene, camera);
+    });
+  } catch (err) {
+    console.warn("WebGL unavailable, falling back to static layout:", err);
+    document.documentElement.classList.add("no-gl");
+    loadTarget = 100;
+  }
 </script>
 </body>
 </html>
